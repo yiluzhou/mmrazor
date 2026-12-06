@@ -9,6 +9,20 @@ from mmengine.dataset.base_dataset import BaseDataset, force_full_init
 from mmrazor.registry import DATASETS
 
 
+def _as_array(arrays: list) -> np.ndarray:
+    """Stack the per-class index arrays as ``np.asarray`` did in NumPy < 1.24.
+
+    Classes with different numbers of samples give arrays of different lengths;
+    NumPy 1.24+ raises instead of making an object array of them.
+    """
+    try:
+        return np.asarray(arrays)
+    except ValueError:
+        out = np.empty(len(arrays), dtype=object)
+        out[:] = arrays
+        return out
+
+
 @DATASETS.register_module()
 class CRDDataset:
     """A wrapper of `CRD` dataset.
@@ -112,8 +126,8 @@ class CRDDataset:
                     for i in range(num_classes)  # type: ignore
                 ]
 
-            self.cls_positive = np.asarray(self.cls_positive)
-            self.cls_negative = np.asarray(self.cls_negative)
+            self.cls_positive = _as_array(self.cls_positive)
+            self.cls_negative = _as_array(self.cls_negative)
 
     @property
     def metainfo(self) -> dict:
