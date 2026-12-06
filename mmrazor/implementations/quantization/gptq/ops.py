@@ -5,7 +5,6 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch import Tensor
-from torch.cuda.amp import custom_bwd, custom_fwd
 
 from mmrazor.models.architectures.dynamic_ops import (DynamicConv2d,
                                                       DynamicLinear)
@@ -399,7 +398,7 @@ class QuantLinearFunction(torch.autograd.Function):
     """Custom QuantLinearFunction."""
 
     @staticmethod
-    @custom_fwd(cast_inputs=torch.float16)
+    @torch.amp.custom_fwd(device_type='cuda', cast_inputs=torch.float16)
     def forward(ctx, input, qweight, scales, qzeros, g_idx, bits, maxq):
         """Custom forward."""
         output = matmul248(input, qweight, scales, qzeros, g_idx, bits, maxq)
@@ -408,7 +407,7 @@ class QuantLinearFunction(torch.autograd.Function):
         return output
 
     @staticmethod
-    @custom_bwd
+    @torch.amp.custom_bwd(device_type='cuda')
     def backward(ctx, grad_output):
         """Custom backward."""
         qweight, scales, qzeros, g_idx = ctx.saved_tensors
