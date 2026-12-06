@@ -138,8 +138,9 @@ class TestLosses(TestCase):
         ie_loss.world_size = 2
 
         if digit_version(torch.__version__) >= digit_version('1.8.0'):
+            # RuntimeError in PyTorch 2.0, ValueError in 2.15
             with self.assertRaisesRegex(
-                    RuntimeError,
+                (RuntimeError, ValueError),
                     'Default process group has not been initialized'):
                 loss_ie = ie_loss.forward(self.feats_1d)
         else:
