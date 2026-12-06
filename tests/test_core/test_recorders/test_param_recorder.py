@@ -34,9 +34,9 @@ class TestParameterRecorder(TestCase):
         recorder.initialize(model)
         bias_weight = recorder.get_record_data()
 
-        self.assertEquals(bias_weight, model.toy_conv.bias)
+        self.assertEqual(bias_weight, model.toy_conv.bias)
 
         with recorder:
             _ = model(torch.randn(1, 1, 1, 1))
 
-        self.assertEquals(bias_weight, model.toy_conv.bias)
+        self.assertEqual(bias_weight, model.toy_conv.bias)

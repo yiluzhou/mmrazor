@@ -19,8 +19,8 @@ class TestFuncOutputsRecorder(TestCase):
             res0 = toy.toy_func()
             res1 = toy.toy_func()
 
-        self.assertEquals(res0, recorder.get_record_data(record_idx=0))
-        self.assertEquals(res1, recorder.get_record_data(record_idx=1))
+        self.assertEqual(res0, recorder.get_record_data(record_idx=0))
+        self.assertEqual(res1, recorder.get_record_data(record_idx=1))
 
         with self.assertRaisesRegex(
                 AssertionError,
@@ -47,4 +47,4 @@ class TestFuncOutputsRecorder(TestCase):
                 'data_idx is illegal. The length of record is 3'):
             _ = recorder.get_record_data(data_idx=3)
 
-        self.assertEquals(res[2], recorder.get_record_data(data_idx=2))
+        self.assertEqual(res[2], recorder.get_record_data(data_idx=2))

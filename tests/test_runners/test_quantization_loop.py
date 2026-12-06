@@ -290,7 +290,7 @@ class TestLSQEpochBasedLoop(TestCase):
 
     def test_run_epoch(self):
         cfg = copy.deepcopy(self.default_cfg)
-        cfg.experiment_name = 'test_train'
+        cfg.experiment_name = 'test_train_lsq'
         runner = Runner.from_cfg(cfg)
         runner.train()
 
@@ -311,7 +311,7 @@ class TestLSQEpochBasedLoop(TestCase):
                     runner.model.apply(check_bn_stats)
 
         cfg = copy.deepcopy(self.default_cfg)
-        cfg.experiment_name = 'test_freeze_bn'
+        cfg.experiment_name = 'test_freeze_bn_lsq'
         cfg.custom_hooks = [
             dict(type='TestFreezeBNHook', priority=50, freeze_bn_begin=1)
         ]

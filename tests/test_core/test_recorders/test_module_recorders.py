@@ -46,7 +46,7 @@ class TestModuleOutputsRecorder(TestCase):
             self.assertTrue(recorder.recording)
             res = model(torch.randn(1, 1, 1, 1))
 
-        self.assertEquals(res, recorder.get_record_data())
+        self.assertEqual(res, recorder.get_record_data())
 
         with recorder:
             self.assertTrue(len(recorder.data_buffer) == 0)
@@ -66,7 +66,7 @@ class TestModuleOutputsRecorder(TestCase):
             _ = model(tensor)
 
         conv1_input = recorder.get_record_data(data_idx=0)
-        self.assertEquals(conv1_input.sum(), tensor.sum())
+        self.assertEqual(conv1_input.sum(), tensor.sum())
 
         with recorder:
             self.assertTrue(len(recorder.data_buffer) == 0)

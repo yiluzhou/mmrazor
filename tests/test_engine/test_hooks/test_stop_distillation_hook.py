@@ -21,6 +21,6 @@ class TestStopDistillHook(TestCase):
         target = [False] * 5 + [True] * 5
         for epoch in range(max_epochs):
             self.hook.before_train_epoch(self.runner)
-            self.assertEquals(self.runner.model.distillation_stopped,
-                              target[epoch])
+            self.assertEqual(self.runner.model.distillation_stopped,
+                             target[epoch])
             self.runner.epoch += 1

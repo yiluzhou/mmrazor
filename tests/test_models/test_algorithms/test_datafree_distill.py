@@ -45,7 +45,7 @@ class TestDataFreeDistill(TestCase):
         )
 
         alg = DataFreeDistillation(**alg_kwargs)
-        self.assertEquals(len(alg.teachers), len(alg_kwargs['teachers']))
+        self.assertEqual(len(alg.teachers), len(alg_kwargs['teachers']))
 
         alg_kwargs_ = copy.deepcopy(alg_kwargs)
         alg_kwargs_['teachers'] = 'ToyTeacher'
@@ -155,7 +155,7 @@ class TestDAFLDataFreeDistill(TestCase):
                         arg2=dict(from_student=False, recorder='tea2_conv')))))
 
         alg = DAFLDataFreeDistillation(**alg_kwargs)
-        self.assertEquals(len(alg.teachers), len(alg_kwargs['teachers']))
+        self.assertEqual(len(alg.teachers), len(alg_kwargs['teachers']))
 
         alg_kwargs_ = copy.deepcopy(alg_kwargs)
         alg_kwargs_['teachers'] = 'ToyTeacher'

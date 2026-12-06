@@ -17,10 +17,10 @@ class TestDeliverManager(TestCase):
                 method_path='toy_module.ToyClass.random_int'))
 
         manager = DistillDeliveryManager(distill_deliveries)
-        self.assertEquals(len(manager.deliveries), 1)
+        self.assertEqual(len(manager.deliveries), 1)
 
         manager = DistillDeliveryManager()
-        self.assertEquals(len(manager.deliveries), 0)
+        self.assertEqual(len(manager.deliveries), 0)
 
     def test_context_manager(self):
         from toy_module import ToyClass

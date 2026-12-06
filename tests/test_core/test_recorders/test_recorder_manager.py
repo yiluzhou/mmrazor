@@ -26,7 +26,7 @@ class TestRecorderManager(TestCase):
     def test_init(self):
 
         manager = RecorderManager()
-        self.assertEquals(len(manager.recorders), 0)
+        self.assertEqual(len(manager.recorders), 0)
 
         recorders = ConfigDict(
             r1=dict(type='ModuleOutputs', source='conv1'),
@@ -46,8 +46,8 @@ class TestRecorderManager(TestCase):
         model = ToyModel()
         manager.initialize(model)
 
-        self.assertEquals(manager.get_recorder('r1'), manager.recorders['r1'])
-        self.assertEquals(manager.get_recorder('r2'), manager.recorders['r2'])
+        self.assertEqual(manager.get_recorder('r1'), manager.recorders['r1'])
+        self.assertEqual(manager.get_recorder('r2'), manager.recorders['r2'])
 
         with manager:
             res = model(torch.ones(1, 1, 1, 1))
@@ -55,4 +55,4 @@ class TestRecorderManager(TestCase):
         method_outputs = manager.recorders['r2'].get_record_data()
         conv2_outputs = manager.recorders['r1'].get_record_data()
 
-        self.assertEquals(res.sum(), method_outputs + conv2_outputs.sum())
+        self.assertEqual(res.sum(), method_outputs + conv2_outputs.sum())

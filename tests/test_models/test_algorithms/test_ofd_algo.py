@@ -37,7 +37,7 @@ class TestSingleTeacherDistill(TestCase):
         alg_kwargs_ = copy.deepcopy(alg_kwargs)
         alg_kwargs_['teacher'] = teacher
         alg = OverhaulFeatureDistillation(**alg_kwargs_)
-        self.assertEquals(alg.teacher, teacher)
+        self.assertEqual(alg.teacher, teacher)
 
         alg_kwargs_ = copy.deepcopy(alg_kwargs)
         alg_kwargs_['teacher'] = 'teacher'

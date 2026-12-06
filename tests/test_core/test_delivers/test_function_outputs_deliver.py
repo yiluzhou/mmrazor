@@ -158,6 +158,7 @@ class TestFuncOutputsDeliver(TestCase):
 
         self.assertTrue(
             osp.exists(osp.join(self.temp_dir.name, 'epoch_2.pth')))
-        checkpoint = torch.load(osp.join(self.temp_dir.name, 'epoch_2.pth'))
+        checkpoint = torch.load(
+            osp.join(self.temp_dir.name, 'epoch_2.pth'), weights_only=False)
         self.assertTrue('ema_state_dict' in checkpoint)
         self.assertTrue(checkpoint['ema_state_dict']['steps'] == 8)
