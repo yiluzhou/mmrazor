@@ -15,8 +15,9 @@ def readme():
 def get_version():
     version_file = 'mmrazor/version.py'
     with open(version_file, 'r', encoding='utf-8') as f:
-        exec(compile(f.read(), version_file, 'exec'))
-    return locals()['__version__']
+        version_ns = {}
+        exec(compile(f.read(), version_file, 'exec'), version_ns)
+    return version_ns['__version__']
 
 
 def parse_requirements(fname='requirements.txt', with_version=True):
@@ -104,7 +105,9 @@ def add_mim_extension():
     """
 
     # parse installment mode
-    if 'develop' in sys.argv:
+    # `editable_wheel` is what PEP 660 editable installs (pip>=21.3 with
+    # setuptools>=64) run instead of `develop`.
+    if 'develop' in sys.argv or 'editable_wheel' in sys.argv:
         # installed by `pip install -e .`
         mode = 'symlink'
     elif 'sdist' in sys.argv or 'bdist_wheel' in sys.argv:
@@ -164,7 +167,8 @@ if __name__ == '__main__':
         long_description=readme(),
         long_description_content_type='text/markdown',
         keywords='computer vision, model compression',
-        packages=find_packages(exclude=('configs', 'tools', 'demo')),
+        packages=find_packages(
+            exclude=('configs', 'tools', 'demo', 'tests', 'tests.*')),
         include_package_data=True,
         classifiers=[
             'Development Status :: 4 - Beta',
