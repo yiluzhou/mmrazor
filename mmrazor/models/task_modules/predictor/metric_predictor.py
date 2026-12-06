@@ -105,8 +105,7 @@ class MetricPredictor:
                 assert choice.meta is not None, (
                     f'`DumpChosen.meta` of current {key} should not be None '
                     'when converting the search space.')
-                onehot = np.zeros(
-                    len(choice.meta['all_choices']), dtype=np.int)
+                onehot = np.zeros(len(choice.meta['all_choices']), dtype=int)
                 _chosen_index = choice.meta['all_choices'].index(choice.chosen)
             else:
                 if key is not None:
@@ -119,7 +118,7 @@ class MetricPredictor:
                 else:
                     assert len(self.search_groups[index]) == 1
                     choices = self.search_groups[index][0].choices
-                onehot = np.zeros(len(choices), dtype=np.int)
+                onehot = np.zeros(len(choices), dtype=int)
                 _chosen_index = choices.index(choice)
             onehot[_chosen_index] = 1
 
