@@ -1,6 +1,6 @@
 _base_ = [
-    'mmcls::resnet/resnet18_8xb32_in1k.py',
-    '../../deploy_cfgs/mmcls/classification_tensorrt-int8-explicit_dynamic-224x224.py'  # noqa: E501
+    'mmpretrain::resnet/resnet18_8xb32_in1k.py',
+    '../../deploy_cfgs/mmpretrain/classification_tensorrt-int8-explicit_dynamic-224x224.py'  # noqa: E501
 ]
 
 _base_.val_dataloader.batch_size = 32
@@ -28,7 +28,7 @@ model = dict(
     _delete_=True,
     type='mmrazor.MMArchitectureQuant',
     data_preprocessor=dict(
-        type='mmcls.ClsDataPreprocessor',
+        type='mmpretrain.ClsDataPreprocessor',
         num_classes=1000,
         # RGB format normalization parameters
         mean=[123.675, 116.28, 103.53],
@@ -44,8 +44,8 @@ model = dict(
         tracer=dict(
             type='mmrazor.CustomTracer',
             skipped_methods=[
-                'mmcls.models.heads.ClsHead._get_loss',
-                'mmcls.models.heads.ClsHead._get_predictions'
+                'mmpretrain.models.heads.ClsHead._get_loss',
+                'mmpretrain.models.heads.ClsHead._get_predictions'
             ])))
 
 model_wrapper_cfg = dict(type='mmrazor.MMArchitectureQuantDDP', )

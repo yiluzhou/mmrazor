@@ -9,8 +9,8 @@ from unittest.mock import MagicMock
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from mmcls.structures import ClsDataSample
 from mmengine.config import Config
+from mmpretrain.structures import DataSample
 from torch.utils.data import DataLoader, Dataset
 
 from mmrazor.engine import AutoSlimGreedySearchLoop
@@ -28,7 +28,7 @@ def collate_fn(data_batch):
 class ToyDataset(Dataset):
     METAINFO = dict()  # type: ignore
     data = [torch.randn(2, 3, 4, 4)] * 4
-    label = [[ClsDataSample().set_gt_label(torch.randint(0, 1000, (2, )))]
+    label = [[DataSample().set_gt_label(torch.randint(0, 1000, (2, )))]
              for _ in range(4)]
 
     @property
@@ -43,15 +43,15 @@ class ToyDataset(Dataset):
 
 
 ARCHITECTURE_CFG = dict(
-    _scope_='mmcls',
+    _scope_='mmpretrain',
     type='ImageClassifier',
     backbone=dict(type='MobileNetV2', widen_factor=1.5),
     neck=dict(type='GlobalAveragePooling'),
     head=dict(
-        type='mmcls.LinearClsHead',
+        type='mmpretrain.LinearClsHead',
         num_classes=1000,
         in_channels=1920,
-        loss=dict(type='mmcls.CrossEntropyLoss', loss_weight=1.0),
+        loss=dict(type='mmpretrain.CrossEntropyLoss', loss_weight=1.0),
         topk=(1, 5)))
 
 MUTATOR_CFG = dict(
@@ -79,7 +79,7 @@ class ToyDataPreprocessor(torch.nn.Module):
     def forward(
             self,
             data: Dict,
-            training: bool = True) -> Tuple[torch.Tensor, List[ClsDataSample]]:
+            training: bool = True) -> Tuple[torch.Tensor, List[DataSample]]:
         return data
 
 

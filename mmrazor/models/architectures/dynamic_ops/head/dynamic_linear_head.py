@@ -5,10 +5,10 @@ from typing import Optional, Tuple
 import torch
 
 try:
-    from mmcls.models import ClsHead
+    from mmpretrain.models import ClsHead
 except ImportError:
     from mmrazor.utils import get_placeholder
-    ClsHead = get_placeholder('mmcls')
+    ClsHead = get_placeholder('mmpretrain')
 
 from mmrazor.models.mutables.base_mutable import BaseMutable
 from mmrazor.models.mutables.mutable_channel import MutableChannelContainer

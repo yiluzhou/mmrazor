@@ -23,11 +23,11 @@ class DistillDeliveryManager:
         deliveries (dict): Configs of all deliveries.
 
     Examples:
-        >>> from mmcls.models.utils import Augments
+        >>> from mmpretrain.models.utils import RandomBatchAugment
 
         >>> augments_cfg = dict(
         ...     type='BatchMixup', alpha=1., num_classes=10, prob=1.0)
-        >>> augments = Augments(augments_cfg)
+        >>> augments = RandomBatchAugment(augments_cfg)
         >>> imgs = torch.randn(2, 3, 32, 32)
         >>> label = torch.randint(0, 10, (2,))
 
@@ -42,7 +42,8 @@ class DistillDeliveryManager:
 
         >>> distill_deliveries = ConfigDict(
         ...     aug=dict(type='MethodOutputs', max_keep_data=1,
-        ...             method_path='mmcls.models.utils.Augments.__call__'))
+        ...             method_path='mmpretrain.models.utils.'
+        ...                         'RandomBatchAugment.__call__'))
         >>> manager = DistillDeliveryManager(distill_deliveries)
 
         >>> manager.override_data = False

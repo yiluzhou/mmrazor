@@ -58,14 +58,14 @@ ARCHITECTURE_CFG = dict(
         out_indices=(4, ),
         conv_cfg=dict(type='mmrazor.BigNasConv2d'),
         norm_cfg=dict(type='mmrazor.DynamicBatchNorm2d', momentum=0.0)),
-    neck=dict(type='mmcls.GlobalAveragePooling'),
+    neck=dict(type='mmpretrain.GlobalAveragePooling'),
     head=dict(
         _scope_='mmrazor',
         type='DynamicLinearClsHead',
         num_classes=1000,
         in_channels=72,
         loss=dict(
-            type='mmcls.LabelSmoothLoss',
+            type='mmpretrain.LabelSmoothLoss',
             mode='original',
             num_classes=1000,
             label_smooth_val=0.1,

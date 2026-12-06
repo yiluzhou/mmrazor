@@ -7,17 +7,17 @@ import torch.nn as nn
 from mmrazor.registry import MODELS
 
 try:
-    from mmcls.models import VisionTransformerClsHead
+    from mmpretrain.models import VisionTransformerClsHead
 except ImportError:
     from mmrazor.utils import get_placeholder
-    VisionTransformerClsHead = get_placeholder('mmcls')
+    VisionTransformerClsHead = get_placeholder('mmpretrain')
 
 
 @MODELS.register_module()
 class DeiTClsHead(VisionTransformerClsHead):
     """Distilled Vision Transformer classifier head.
 
-    Comparing with the :class:`DeiTClsHead` in mmcls, this head support to
+    Comparing with the :class:`DeiTClsHead` in mmpretrain, this head support to
     train the distilled version DeiT.
 
     Args:

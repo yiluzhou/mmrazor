@@ -9,9 +9,9 @@ from unittest.mock import MagicMock
 import matplotlib.pyplot as plt
 import rich
 import torch.nn as nn
-from mmcls.utils import register_all_modules
 from mmengine import Config, DictAction, Hook, Runner, Visualizer
 from mmengine.model import BaseModel
+from mmpretrain.utils import register_all_modules
 from rich.progress import BarColumn, MofNCompleteColumn, Progress, TextColumn
 
 
@@ -197,7 +197,7 @@ def main():
                                 osp.splitext(osp.basename(args.config))[0])
 
     cfg.log_level = args.log_level
-    # register all modules in mmcls into the registries
+    # register all modules in mmpretrain into the registries
     register_all_modules()
 
     # make sure save_root exists
@@ -221,7 +221,7 @@ def main():
         raise ValueError('please set `train_cfg`.')
 
     if args.dataset_size is None and by_epoch:
-        from mmcls.datasets import build_dataset
+        from mmpretrain.datasets import build_dataset
         dataset_size = len(build_dataset(cfg.train_dataloader.dataset))
     else:
         dataset_size = args.dataset_size or batch_size

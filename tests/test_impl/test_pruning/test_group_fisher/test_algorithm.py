@@ -2,8 +2,8 @@
 from unittest import TestCase
 
 import torch
-from mmcls.structures import ClsDataSample
 from mmengine import MessageHub
+from mmpretrain.structures import DataSample
 
 from mmrazor.implementations.pruning.group_fisher.algorithm import \
     GroupFisherAlgorithm
@@ -21,8 +21,7 @@ class TestGroupFisherPruneAlgorithm(TestCase):
     def fake_cifar_data(self):
         imgs = torch.randn(16, 3, 32, 32).to(DEVICE)
         data_samples = [
-            ClsDataSample().set_gt_label(torch.randint(0, 10,
-                                                       (16, ))).to(DEVICE)
+            DataSample().set_gt_label(torch.randint(0, 10, (16, ))).to(DEVICE)
         ]
 
         return {'inputs': imgs, 'data_samples': data_samples}

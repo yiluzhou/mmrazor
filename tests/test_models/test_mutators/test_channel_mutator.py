@@ -80,14 +80,14 @@ class TestChannelMutator(unittest.TestCase):
 
     def test_init_units_from_cfg(self):
         ARCHITECTURE_CFG = dict(
-            type='mmcls.ImageClassifier',
-            backbone=dict(type='mmcls.MobileNetV2', widen_factor=1.5),
-            neck=dict(type='mmcls.GlobalAveragePooling'),
+            type='mmpretrain.ImageClassifier',
+            backbone=dict(type='mmpretrain.MobileNetV2', widen_factor=1.5),
+            neck=dict(type='mmpretrain.GlobalAveragePooling'),
             head=dict(
-                type='mmcls.LinearClsHead',
+                type='mmpretrain.LinearClsHead',
                 num_classes=1000,
                 in_channels=1920,
-                loss=dict(type='mmcls.CrossEntropyLoss', loss_weight=1.0),
+                loss=dict(type='mmpretrain.CrossEntropyLoss', loss_weight=1.0),
                 topk=(1, 5)))
         model = MODELS.build(ARCHITECTURE_CFG)
 

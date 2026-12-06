@@ -6,7 +6,7 @@ import tempfile
 
 import pytest
 import torch
-from mmcls.models import *  # noqa: F401,F403
+from mmpretrain.models import *  # noqa: F401,F403
 from torch.nn import GroupNorm
 from torch.nn.modules.batchnorm import _BatchNorm
 

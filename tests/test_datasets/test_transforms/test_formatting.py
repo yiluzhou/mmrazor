@@ -5,8 +5,7 @@ import unittest
 
 import numpy as np
 import torch
-from mmcls.structures import ClsDataSample
-from mmengine.structures import LabelData
+from mmpretrain.structures import DataSample
 
 from mmrazor.datasets.transforms import PackCRDClsInputs
 
@@ -45,12 +44,14 @@ class TestPackClsInputs(unittest.TestCase):
         self.assertIn('inputs', results)
         self.assertIsInstance(results['inputs'], torch.Tensor)
         self.assertIn('data_samples', results)
-        self.assertIsInstance(results['data_samples'], ClsDataSample)
+        self.assertIsInstance(results['data_samples'], DataSample)
 
         data_sample = results['data_samples']
-        self.assertIsInstance(data_sample.gt_label, LabelData)
+        self.assertIsInstance(data_sample.gt_label, torch.Tensor)
 
     def test_repr(self):
         transform = PackCRDClsInputs(meta_keys=self.meta_keys)
         self.assertEqual(
-            repr(transform), f'PackCRDClsInputs(meta_keys={self.meta_keys})')
+            repr(transform),
+            "PackCRDClsInputs(input_key='img', algorithm_keys=(), "
+            f'meta_keys={self.meta_keys})')

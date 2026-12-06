@@ -31,14 +31,14 @@ class SingleTeacherDistillValLoop(ValLoop):
         super().__init__(runner, dataloader, evaluator, fp16)
         if self.runner.distributed:
             assert hasattr(self.runner.model.module, 'teacher')
-            # TODO: remove hard code after mmcls add data_preprocessor
+            # TODO: remove hard code after mmpretrain add data_preprocessor
             data_preprocessor = self.runner.model.module.data_preprocessor
             self.teacher = self.runner.model.module.teacher
             self.teacher.data_preprocessor = data_preprocessor
 
         else:
             assert hasattr(self.runner.model, 'teacher')
-            # TODO: remove hard code after mmcls add data_preprocessor
+            # TODO: remove hard code after mmpretrain add data_preprocessor
             data_preprocessor = self.runner.model.data_preprocessor
             self.teacher = self.runner.model.teacher
             self.teacher.data_preprocessor = data_preprocessor

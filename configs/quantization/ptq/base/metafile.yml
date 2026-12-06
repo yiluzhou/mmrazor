@@ -7,7 +7,7 @@ Models:
     Metadata:
       Backend: openvino
       Float Model:
-        Config: mmcls::mobilenet_v2/mobilenet-v2_8xb32_in1k.py
+        Config: mmpretrain::mobilenet_v2/mobilenet-v2_8xb32_in1k.py
         Weights: https://download.openmmlab.com/mmclassification/v0/mobilenet_v2/mobilenet_v2_batch256_imagenet_20200708-3b2dc3af.pth
         Metrics:
           Top 1 Accuracy: 71.86
@@ -23,7 +23,7 @@ Models:
     Metadata:
       Backend: openvino
       Float Model:
-        Config: mmcls::resnet/resnet18_8xb32_in1k.py
+        Config: mmpretrain::resnet/resnet18_8xb32_in1k.py
         Weights: https://download.openmmlab.com/mmclassification/v0/resnet/resnet18_8xb32_in1k_20210831-fbbb1da6.pth
         Metrics:
           Top 1 Accuracy: 69.90
@@ -39,7 +39,7 @@ Models:
     Metadata:
       Backend: openvino
       Float Model:
-        Config: mmcls::resnet/resnet50_8xb32_in1k.py
+        Config: mmpretrain::resnet/resnet50_8xb32_in1k.py
         Weights: https://download.openmmlab.com/mmclassification/v0/resnet/resnet50_8xb32_in1k_20210831-ea4938fc.pth
         Metrics:
           Top 1 Accuracy: 76.55
@@ -87,7 +87,7 @@ Models:
     Metadata:
       Backend: tensorrt
       Float Model:
-        Config: mmcls::mobilenet_v2/mobilenet-v2_8xb32_in1k.py
+        Config: mmpretrain::mobilenet_v2/mobilenet-v2_8xb32_in1k.py
         Weights: https://download.openmmlab.com/mmclassification/v0/mobilenet_v2/mobilenet_v2_batch256_imagenet_20200708-3b2dc3af.pth
         Metrics:
           Top 1 Accuracy: 71.86
@@ -103,7 +103,7 @@ Models:
     Metadata:
       Backend: tensorrt
       Float Model:
-        Config: mmcls::resnet/resnet18_8xb32_in1k.py
+        Config: mmpretrain::resnet/resnet18_8xb32_in1k.py
         Weights: https://download.openmmlab.com/mmclassification/v0/resnet/resnet18_8xb32_in1k_20210831-fbbb1da6.pth
         Metrics:
           Top 1 Accuracy: 69.90
@@ -119,7 +119,7 @@ Models:
     Metadata:
       Backend: tensorrt
       Float Model:
-        Config: mmcls::resnet/resnet50_8xb32_in1k.py
+        Config: mmpretrain::resnet/resnet50_8xb32_in1k.py
         Weights: https://download.openmmlab.com/mmclassification/v0/resnet/resnet50_8xb32_in1k_20210831-ea4938fc.pth
         Metrics:
           Top 1 Accuracy: 76.55

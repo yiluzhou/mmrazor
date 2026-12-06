@@ -10,9 +10,9 @@ The mainstream approach for filter pruning is usually either to force a hard-cod
 
 ### 1. Classification
 
-| Dataset  |   Backbone   | Params(M) | FLOPs(M) | lr_type | Top-1 (%) | Top-5 (%) |                     CPrate                      |                        Config                        |           Download           |
-| :------: | :----------: | :-------: | :------: | :-----: | :-------: | :-------: | :---------------------------------------------: | :--------------------------------------------------: | :--------------------------: |
-| ImageNet | DCFFResNet50 |   15.16   |   2260   |  step   |   73.96   |   91.66   | \[0.0\]+\[0.35,0.4,0.1\]\*10+\[0.3,0.3,0.1\]\*6 | [config](../../mmcls/dcff/dcff_resnet_8xb32_in1k.py) | [model](<>) \| \[log\] (\<>) |
+| Dataset  |   Backbone   | Params(M) | FLOPs(M) | lr_type | Top-1 (%) | Top-5 (%) |                     CPrate                      |                          Config                           |           Download           |
+| :------: | :----------: | :-------: | :------: | :-----: | :-------: | :-------: | :---------------------------------------------: | :-------------------------------------------------------: | :--------------------------: |
+| ImageNet | DCFFResNet50 |   15.16   |   2260   |  step   |   73.96   |   91.66   | \[0.0\]+\[0.35,0.4,0.1\]\*10+\[0.3,0.3,0.1\]\*6 | [config](../../mmpretrain/dcff/dcff_resnet_8xb32_in1k.py) | [model](<>) \| \[log\] (\<>) |
 
 ### 2. Detection
 
@@ -52,7 +52,7 @@ Generate `resnet_det.json` with `tools/pruning/get_channel_units.py`.
 ```bash
 python tools/pruning/get_channel_units.py
   configs/pruning/mmdet/dcff/dcff_faster_rcnn_resnet50_8xb4_coco.py \
-  -c -i --output-path=configs/pruning/mmcls/dcff/resnet_det.json
+  -c -i --output-path=configs/pruning/mmpretrain/dcff/resnet_det.json
 ```
 
 Then set layers' pruning rates `target_pruning_ratio` by `resnet_det.json`.

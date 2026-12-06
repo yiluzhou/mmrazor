@@ -7,9 +7,9 @@ from unittest import TestCase
 import pytest
 import torch
 import torch.distributed as dist
-from mmcls.structures import ClsDataSample
 from mmengine import MessageHub
 from mmengine.optim.optimizer import OptimWrapper, OptimWrapperDict
+from mmpretrain.structures import DataSample
 from torch.optim import SGD
 
 from mmrazor.models.algorithms import DMCP, DMCPDDP
@@ -43,7 +43,8 @@ DISTILLER_CFG = dict(
 ALGORITHM_CFG = dict(
     type='mmrazor.DMCP',
     architecture=dict(
-        cfg_path='mmcls::resnet/resnet50_8xb32_in1k.py', pretrained=False),
+        cfg_path='mmpretrain::resnet/resnet50_8xb32_in1k.py',
+        pretrained=False),
     mutator_cfg=MUTATOR_CFG,
     distiller=DISTILLER_CFG,
     strategy=['max', 'min', 'scheduled_random', 'arch_random'],
@@ -57,8 +58,8 @@ class TestDMCP(TestCase):
     def _prepare_fake_data(self) -> Dict:
         imgs = torch.randn(16, 3, 224, 224).to(self.device)
         data_samples = [
-            ClsDataSample().set_gt_label(torch.randint(0, 1000,
-                                                       (16, ))).to(self.device)
+            DataSample().set_gt_label(torch.randint(0, 1000,
+                                                    (16, ))).to(self.device)
         ]
 
         return {'inputs': imgs, 'data_samples': data_samples}

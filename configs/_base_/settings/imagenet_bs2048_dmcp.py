@@ -1,5 +1,5 @@
 # dataset settings
-dataset_type = 'mmcls.ImageNet'
+dataset_type = 'mmpretrain.ImageNet'
 
 max_search_epochs = 100
 # learning rate setting
@@ -37,7 +37,7 @@ optim_wrapper = dict(
 
 # data preprocessor
 data_preprocessor = dict(
-    type='mmcls.ClsDataPreprocessor',
+    type='mmpretrain.ClsDataPreprocessor',
     # RGB format normalization parameters
     mean=[123.675, 116.28, 103.53],
     std=[58.395, 57.12, 57.375],
@@ -49,14 +49,14 @@ train_pipeline = [
     dict(type='RandomResizedCrop', scale=224),
     dict(type='ColorJitter', brightness=0.2, contrast=0.2, saturation=0.2),
     dict(type='RandomFlip', prob=0.5, direction='horizontal'),
-    dict(type='PackClsInputs'),
+    dict(type='PackInputs'),
 ]
 
 test_pipeline = [
     dict(type='LoadImageFromFile'),
     dict(type='ResizeEdge', scale=256, edge='short'),
     dict(type='CenterCrop', crop_size=224),
-    dict(type='PackClsInputs'),
+    dict(type='PackInputs'),
 ]
 
 train_dataloader = dict(
@@ -68,7 +68,7 @@ train_dataloader = dict(
         ann_file='meta/train.txt',
         data_prefix='train',
         pipeline=train_pipeline),
-    sampler=dict(type='DefaultSampler', shuffle=True, _scope_='mmcls'),
+    sampler=dict(type='DefaultSampler', shuffle=True, _scope_='mmpretrain'),
     persistent_workers=True,
 )
 
@@ -81,10 +81,10 @@ val_dataloader = dict(
         ann_file='meta/val.txt',
         data_prefix='val',
         pipeline=test_pipeline),
-    sampler=dict(type='DefaultSampler', shuffle=True, _scope_='mmcls'),
+    sampler=dict(type='DefaultSampler', shuffle=True, _scope_='mmpretrain'),
     persistent_workers=True,
 )
-val_evaluator = dict(type='mmcls.Accuracy', topk=(1, 5))
+val_evaluator = dict(type='mmpretrain.Accuracy', topk=(1, 5))
 
 # If you want standard test, please manually configure the test dataset
 test_dataloader = val_dataloader

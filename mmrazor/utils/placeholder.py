@@ -4,7 +4,7 @@ def get_placeholder(string: str) -> object:
     dependency is not installed properly.
 
     Args:
-        string (str): the dependency's name, i.e. `mmcls`
+        string (str): the dependency's name, i.e. `mmpretrain`
 
     Raises:
         ImportError: raise it when the dependency is not installed properly.
@@ -30,7 +30,7 @@ def get_package_placeholder(string: str) -> object:
     dependency is not installed properly.
 
     Args:
-        string (str): the dependency's name, i.e. `mmcls`
+        string (str): the dependency's name, i.e. `mmpretrain`
 
     Raises:
         ImportError: raise it when the dependency is not installed properly.

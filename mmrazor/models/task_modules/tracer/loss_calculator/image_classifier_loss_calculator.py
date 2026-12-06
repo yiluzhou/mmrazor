@@ -4,10 +4,10 @@ import torch
 from mmrazor.registry import TASK_UTILS
 
 try:
-    from mmcls.models import ImageClassifier
+    from mmpretrain.models import ImageClassifier
 except ImportError:
     from mmrazor.utils import get_placeholder
-    ImageClassifier = get_placeholder('mmcls')
+    ImageClassifier = get_placeholder('mmpretrain')
 
 
 @TASK_UTILS.register_module()

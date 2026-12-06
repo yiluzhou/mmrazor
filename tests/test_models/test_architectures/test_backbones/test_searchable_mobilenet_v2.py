@@ -4,7 +4,7 @@ import sys
 
 import pytest
 import torch
-from mmcls.models import *  # noqa: F401,F403
+from mmpretrain.models import *  # noqa: F401,F403
 from torch.nn.modules.batchnorm import _BatchNorm
 
 from mmrazor.models import *  # noqa: F401,F403

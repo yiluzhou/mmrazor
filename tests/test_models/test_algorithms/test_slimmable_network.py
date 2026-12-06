@@ -8,13 +8,13 @@ from unittest.mock import Mock
 import pytest
 import torch
 import torch.distributed as dist
-from mmcls.structures import ClsDataSample
 from mmengine.optim import build_optim_wrapper
+from mmpretrain.structures import DataSample
 
 from mmrazor.models.algorithms import SlimmableNetwork, SlimmableNetworkDDP
 
 MODEL_CFG = dict(
-    _scope_='mmcls',
+    _scope_='mmpretrain',
     type='ImageClassifier',
     backbone=dict(type='MobileNetV2', widen_factor=1.5),
     neck=dict(type='GlobalAveragePooling'),
@@ -51,7 +51,7 @@ class ToyDataPreprocessor(torch.nn.Module):
     def forward(
             self,
             data: Dict,
-            training: bool = True) -> Tuple[torch.Tensor, List[ClsDataSample]]:
+            training: bool = True) -> Tuple[torch.Tensor, List[DataSample]]:
         return data
 
 
@@ -122,8 +122,8 @@ class TestSlimmable(TestCase):
     def _prepare_fake_data(self) -> Dict:
         imgs = torch.randn(16, 3, 224, 224).to(self.device)
         data_samples = [
-            ClsDataSample().set_gt_label(torch.randint(0, 1000,
-                                                       (16, ))).to(self.device)
+            DataSample().set_gt_label(torch.randint(0, 1000,
+                                                    (16, ))).to(self.device)
         ]
 
         return {'inputs': imgs, 'data_samples': data_samples}

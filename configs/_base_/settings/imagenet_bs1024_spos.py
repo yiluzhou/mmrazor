@@ -1,5 +1,5 @@
 # dataset settings
-dataset_type = 'mmcls.ImageNet'
+dataset_type = 'mmpretrain.ImageNet'
 preprocess_cfg = dict(
     # RGB format normalization parameters
     mean=[123.675, 116.28, 103.53],
@@ -9,23 +9,27 @@ preprocess_cfg = dict(
 )
 
 train_pipeline = [
-    dict(_scope_='mmcls', type='LoadImageFromFile'),
-    dict(_scope_='mmcls', type='RandomResizedCrop', scale=224),
+    dict(_scope_='mmpretrain', type='LoadImageFromFile'),
+    dict(_scope_='mmpretrain', type='RandomResizedCrop', scale=224),
     dict(
-        _scope_='mmcls',
+        _scope_='mmpretrain',
         type='ColorJitter',
         brightness=0.4,
         contrast=0.4,
         saturation=0.4),
-    dict(_scope_='mmcls', type='RandomFlip', prob=0.5, direction='horizontal'),
-    dict(_scope_='mmcls', type='PackClsInputs'),
+    dict(
+        _scope_='mmpretrain',
+        type='RandomFlip',
+        prob=0.5,
+        direction='horizontal'),
+    dict(_scope_='mmpretrain', type='PackInputs'),
 ]
 
 test_pipeline = [
-    dict(_scope_='mmcls', type='LoadImageFromFile'),
-    dict(_scope_='mmcls', type='ResizeEdge', scale=256, edge='short'),
-    dict(_scope_='mmcls', type='CenterCrop', crop_size=224),
-    dict(_scope_='mmcls', type='PackClsInputs'),
+    dict(_scope_='mmpretrain', type='LoadImageFromFile'),
+    dict(_scope_='mmpretrain', type='ResizeEdge', scale=256, edge='short'),
+    dict(_scope_='mmpretrain', type='CenterCrop', crop_size=224),
+    dict(_scope_='mmpretrain', type='PackInputs'),
 ]
 
 train_dataloader = dict(
@@ -53,7 +57,7 @@ val_dataloader = dict(
     sampler=dict(type='DefaultSampler', shuffle=False),
     persistent_workers=True,
 )
-val_evaluator = dict(type='Accuracy', topk=(1, 5), _scope_='mmcls')
+val_evaluator = dict(type='Accuracy', topk=(1, 5), _scope_='mmpretrain')
 
 # If you want standard test, please manually configure the test dataset
 test_dataloader = val_dataloader

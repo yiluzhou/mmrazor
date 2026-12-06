@@ -1,12 +1,12 @@
 # Copyright (c) OpenMMLab. All rights reserved.
 try:
-    from mmcls.datasets.transforms.formatting import PackClsInputs, to_tensor
-    from mmcls.structures import ClsDataSample
+    from mmpretrain.datasets.transforms.formatting import PackInputs, to_tensor
+    from mmpretrain.structures import DataSample
 except ImportError:
     from mmrazor.utils import get_placeholder
-    PackClsInputs = get_placeholder('mmcls')
-    to_tensor = get_placeholder('mmcls')
-    ClsDataSample = get_placeholder('mmcls')
+    PackInputs = get_placeholder('mmpretrain')
+    to_tensor = get_placeholder('mmpretrain')
+    DataSample = get_placeholder('mmpretrain')
 
 import warnings
 from typing import Any, Dict, Generator
@@ -18,7 +18,7 @@ from mmrazor.registry import TRANSFORMS
 
 
 @TRANSFORMS.register_module()
-class PackCRDClsInputs(PackClsInputs):
+class PackCRDClsInputs(PackInputs):
 
     def transform(self, results: Dict) -> Dict:
         """Method to pack the input data.
@@ -29,7 +29,7 @@ class PackCRDClsInputs(PackClsInputs):
         Returns:
             dict:
             - 'inputs' (obj:`torch.Tensor`): The forward data of models.
-            - 'data_sample' (obj:`ClsDataSample`): The annotation info of the
+            - 'data_sample' (obj:`DataSample`): The annotation info of the
               sample.
         """
         packed_results = dict()
@@ -41,12 +41,12 @@ class PackCRDClsInputs(PackClsInputs):
             packed_results['inputs'] = to_tensor(img)
         else:
             warnings.warn(
-                'Cannot get "img" in the input dict of `PackClsInputs`,'
+                'Cannot get "img" in the input dict of `PackInputs`,'
                 'please make sure `LoadImageFromFile` has been added '
                 'in the data pipeline or images have been loaded in '
                 'the dataset.')
 
-        data_sample = ClsDataSample()
+        data_sample = DataSample()
         if 'gt_label' in results:
             gt_label = results['gt_label']
             data_sample.set_gt_label(gt_label)

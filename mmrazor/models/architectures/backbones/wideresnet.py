@@ -1,5 +1,5 @@
 # Copyright (c) OpenMMLab. All rights reserved.
-# This file is modified from `mmcls.models.backbones.resnet`
+# This file is modified from `mmpretrain.models.backbones.resnet`
 
 import warnings
 from typing import Dict, Tuple

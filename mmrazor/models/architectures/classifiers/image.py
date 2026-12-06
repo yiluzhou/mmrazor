@@ -2,10 +2,10 @@
 from typing import Dict, Optional
 
 try:
-    from mmcls.models import ImageClassifier
+    from mmpretrain.models import ImageClassifier
 except ImportError:
     from mmrazor.utils import get_placeholder
-    ImageClassifier = get_placeholder('mmcls')
+    ImageClassifier = get_placeholder('mmpretrain')
 from torch import Tensor
 
 from mmrazor.models.architectures.dynamic_ops import DynamicInputResizer

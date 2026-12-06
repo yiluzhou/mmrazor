@@ -6,7 +6,7 @@ import tempfile
 from unittest import TestCase
 
 import numpy as np
-from mmcls.registry import DATASETS as CLS_DATASETS
+from mmpretrain.registry import DATASETS as CLS_DATASETS
 
 from mmrazor.registry import DATASETS
 from mmrazor.utils import register_all_modules
@@ -73,7 +73,7 @@ class Test_CRD_CIFAR10(TestCase):
                 'classes': ('bus', 'car')
             },
             'type': self.ORI_DATASET_TYPE,
-            '_scope_': 'mmcls'
+            '_scope_': 'mmpretrain'
         }
         cfg = {'dataset': ori_cfg, **self.DEFAULT_ARGS}
         dataset = dataset_class(**cfg)

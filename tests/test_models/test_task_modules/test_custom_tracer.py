@@ -3,9 +3,9 @@ from unittest import TestCase
 
 import pytest
 import torch
-from mmcls.models.backbones.resnet import ResLayer
 from mmengine.config import Config
 from mmengine.registry import MODELS
+from mmpretrain.models.backbones.resnet import ResLayer
 
 try:
     from torch.fx import GraphModule
@@ -70,8 +70,8 @@ class testCustomTracer(TestCase):
         self.cfg = Config.fromfile(
             'tests/data/test_models/test_task_modules/mmcls_cfg.py')
         self.skipped_methods = [
-            'mmcls.models.heads.ClsHead._get_loss',
-            'mmcls.models.heads.ClsHead._get_predictions'
+            'mmpretrain.models.heads.ClsHead._get_loss',
+            'mmpretrain.models.heads.ClsHead._get_predictions'
         ]
         self.skipped_module_names = ['backbone.layer4.0']
         self.skipped_module_classes = [ResLayer]
@@ -166,7 +166,7 @@ def test_custom_symbolic_trace():
     digit_version(torch.__version__) < digit_version('1.13.0'),
     reason='version of torch < 1.13.0')
 def test_build_graphmodule():
-    skipped_methods = ['mmcls.models.heads.ClsHead._get_predictions']
+    skipped_methods = ['mmpretrain.models.heads.ClsHead._get_predictions']
     cfg = Config.fromfile(
         'tests/data/test_models/test_task_modules/mmcls_cfg.py')
     model = MODELS.build(cfg.model)

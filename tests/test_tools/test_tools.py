@@ -83,7 +83,7 @@ class TestTools(TestCase):
     def _get_config_path(self):
         config_paths = []
         paths = [
-            ('mmcls', 'mmcls::resnet/resnet34_8xb32_in1k.py'),
+            ('mmpretrain', 'mmpretrain::resnet/resnet34_8xb32_in1k.py'),
             ('mmdet', 'mmdet::retinanet/retinanet_r18_fpn_1x_coco.py'),
             (
                 'mmseg',

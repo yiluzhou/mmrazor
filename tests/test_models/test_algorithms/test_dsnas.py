@@ -7,10 +7,10 @@ import pytest
 import torch
 import torch.distributed as dist
 import torch.nn as nn
-from mmcls.structures import ClsDataSample
 from mmengine.model import BaseModel
 from mmengine.optim import build_optim_wrapper
 from mmengine.optim.optimizer import OptimWrapper, OptimWrapperDict
+from mmpretrain.structures import DataSample
 from torch import Tensor
 from torch.optim import SGD
 
@@ -127,8 +127,8 @@ class TestDsnas(TestCase):
     def _prepare_fake_data(self):
         imgs = torch.randn(16, 3, 224, 224).to(self.device)
         data_samples = [
-            ClsDataSample().set_gt_label(torch.randint(0, 1000,
-                                                       (16, ))).to(self.device)
+            DataSample().set_gt_label(torch.randint(0, 1000,
+                                                    (16, ))).to(self.device)
         ]
         return {'inputs': imgs, 'data_samples': data_samples}
 

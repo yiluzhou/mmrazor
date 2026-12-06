@@ -1,5 +1,5 @@
 model = dict(
-    _scope_='mmcls',
+    _scope_='mmpretrain',
     type='ImageClassifier',
     backbone=dict(
         _scope_='mmrazor',

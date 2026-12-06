@@ -12,10 +12,10 @@ from torch.nn.modules.batchnorm import _BatchNorm
 from mmrazor.registry import MODELS
 
 try:
-    from mmcls.models.backbones.base_backbone import BaseBackbone
+    from mmpretrain.models.backbones.base_backbone import BaseBackbone
 except ImportError:
     from mmrazor.utils import get_placeholder
-    BaseBackbone = get_placeholder('mmcls')
+    BaseBackbone = get_placeholder('mmpretrain')
 
 
 @MODELS.register_module()

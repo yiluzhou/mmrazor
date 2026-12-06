@@ -58,7 +58,7 @@ class TestModelLibrary(unittest.TestCase):
         self.assertTrue(library.is_default_includes_cover_all_models())
 
     def test_get_model_by_config(self):
-        config = 'mmcls::resnet/resnet34_8xb32_in1k.py'
+        config = 'mmpretrain::resnet/resnet34_8xb32_in1k.py'
         Model = MMModelLibrary.get_model_from_path(config)
         _ = Model()
 

@@ -282,7 +282,7 @@ class DefaultModelLibrary(ModelLibrary):
     @classmethod
     def get_mm_models(cls):
         paths = [
-            'mmcls::resnet/resnet34_8xb32_in1k.py',
+            'mmpretrain::resnet/resnet34_8xb32_in1k.py',
             'mmseg::pspnet/pspnet_r18-d8_4xb4-80k_potsdam-512x512.py',
             'mmdet::yolo/yolov3_d53_8xb8-320-273e_coco.py'
         ]
@@ -455,7 +455,7 @@ class MMClsModelLibrary(MMModelLibrary):
         'davit',
     ]
     base_config_path = '_base_/models/'
-    repo = 'mmcls'
+    repo = 'mmpretrain'
 
     def __init__(
             self,

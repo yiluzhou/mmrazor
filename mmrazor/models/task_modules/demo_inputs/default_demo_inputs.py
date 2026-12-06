@@ -18,9 +18,9 @@ except Exception:
     BaseDetector = get_placeholder('mmdet')
 
 try:
-    from mmcls.models import ImageClassifier
+    from mmpretrain.models import ImageClassifier
 except Exception:
-    ImageClassifier = get_placeholder('mmcls')
+    ImageClassifier = get_placeholder('mmpretrain')
 
 try:
     from mmseg.models import BaseSegmentor
@@ -43,7 +43,7 @@ default_demo_input_class = OrderedDict([
 ])
 
 default_demo_input_class_for_scope = {
-    'mmcls': DefaultMMClsDemoInput,
+    'mmpretrain': DefaultMMClsDemoInput,
     'mmdet': DefaultMMDetDemoInput,
     'mmseg': DefaultMMSegDemoInput,
     'mmrotate': DefaultMMRotateDemoInput,

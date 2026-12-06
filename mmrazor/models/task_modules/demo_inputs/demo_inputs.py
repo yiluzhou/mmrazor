@@ -66,17 +66,17 @@ class DefaultMMDemoInput(BaseDemoInput):
 
 @TASK_UTILS.register_module()
 class DefaultMMClsDemoInput(DefaultMMDemoInput):
-    """Default demo input generator for mmcls models."""
+    """Default demo input generator for mmpretrain models."""
 
     def _get_mm_data(self, model, input_shape, training=False):
         """Helper for get_data, including core logic to generate demo input."""
-        from mmcls.structures import ClsDataSample
+        from mmpretrain.structures import DataSample
         x = torch.rand(input_shape)
         mm_inputs = {
             'inputs':
             x,
             'data_samples': [
-                ClsDataSample(
+                DataSample(
                     metainfo=dict(img_shape=input_shape[i],
                                   num_classes=1000)).set_gt_label(1)
                 for i in range(input_shape[0])

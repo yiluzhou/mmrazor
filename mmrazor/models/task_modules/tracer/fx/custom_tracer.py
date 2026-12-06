@@ -90,15 +90,15 @@ def _prepare_module_dict(model: torch.nn.Module, fx_graph):
         ...         return feats[-1]
         ...
         ...     def loss(self, feats: Tuple[torch.Tensor],
-        ...              data_samples: List[ClsDataSample], **kwargs) -> dict:
+        ...              data_samples: List[DataSample], **kwargs) -> dict:
         ...         cls_score = self(feats)
         ...         # The part can not be traced by torch.fx
         ...         losses = self._get_loss(cls_score, data_samples, **kwargs)
         ...         return losses
         ...
         ...     def _get_loss(self, cls_score: torch.Tensor,
-        ...                   data_samples: List[ClsDataSample], **kwargs):
-        ...         if 'score' in data_samples[0].gt_label:
+        ...                   data_samples: List[DataSample], **kwargs):
+        ...         if 'gt_score' in data_samples[0]:
         ...             xxx
         ...         else:
         ...             xxx

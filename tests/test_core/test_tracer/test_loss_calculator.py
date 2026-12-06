@@ -13,7 +13,7 @@ class TestLossCalculator(TestCase):
 
     def test_image_classifier_pseudo_loss(self):
         model = get_model(
-            'mmcls::resnet/resnet34_8xb32_in1k.py', pretrained=False)
+            'mmpretrain::resnet/resnet34_8xb32_in1k.py', pretrained=False)
         loss_calculator = ImageClassifierPseudoLoss()
         loss = loss_calculator(model)
         assert isinstance(loss, torch.Tensor) and loss.dim() == 0
@@ -33,7 +33,7 @@ class TestLossCalculator(TestCase):
         assert isinstance(loss, torch.Tensor) and loss.dim() == 0
 
         model = get_model(
-            'mmcls::resnet/resnet34_8xb32_in1k.py', pretrained=False)
+            'mmpretrain::resnet/resnet34_8xb32_in1k.py', pretrained=False)
         loss_calculator = SumPseudoLoss()
         loss = loss_calculator(model)
         assert isinstance(loss, torch.Tensor) and loss.dim() == 0

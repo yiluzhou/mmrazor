@@ -110,11 +110,11 @@ Here we use mixup as an example to show how to align the inputs of the teacher m
 
 ```Python
 # main.py
-from mmcls.models.utils import Augments
+from mmpretrain.models.utils import RandomBatchAugment
 from mmrazor.core import MethodOutputsDelivery
 
 augments_cfg = dict(type='BatchMixup', alpha=1., num_classes=10, prob=1.0)
-augments = Augments(augments_cfg)
+augments = RandomBatchAugment(augments_cfg)
 
 imgs = torch.randn(2, 3, 32, 32)
 label = torch.randint(0, 10, (2,))
@@ -131,7 +131,7 @@ Out:
 ```Python
 False
 False
-from mmcls.models.utils import Augments
+from mmpretrain.models.utils import RandomBatchAugment
 from mmrazor.core import DistillDeliveryManager
 ```
 
@@ -141,7 +141,7 @@ The results are different due to the randomness of mixup.
 
 ```Python
 delivery = MethodOutputsDelivery(
-    max_keep_data=1, method_path='mmcls.models.utils.Augments.__call__')
+    max_keep_data=1, method_path='mmpretrain.models.utils.RandomBatchAugment.__call__')
 
 delivery.override_data = False
 with delivery:
@@ -173,15 +173,15 @@ With the help of `DistillDeliveryManager`, we are able to manage several differe
 #### Case: Manager deliveries with DistillDeliveryManager
 
 ```Python
-from mmcls.models.utils import Augments
+from mmpretrain.models.utils import RandomBatchAugment
 from mmrazor.core import DistillDeliveryManager
 
 augments_cfg = dict(type='BatchMixup', alpha=1., num_classes=10, prob=1.0)
-augments = Augments(augments_cfg)
+augments = RandomBatchAugment(augments_cfg)
 
 distill_deliveries = [
     ConfigDict(type='MethodOutputs', max_keep_data=1,
-               method_path='mmcls.models.utils.Augments.__call__')]
+               method_path='mmpretrain.models.utils.RandomBatchAugment.__call__')]
 
 # instantiate DistillDeliveryManager
 manager = DistillDeliveryManager(distill_deliveries)

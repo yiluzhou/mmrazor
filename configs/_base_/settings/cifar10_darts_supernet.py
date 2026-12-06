@@ -1,5 +1,5 @@
 # dataset settings
-dataset_type = 'mmcls.CIFAR10'
+dataset_type = 'mmpretrain.CIFAR10'
 preprocess_cfg = dict(
     # RGB format normalization parameters
     mean=[125.307, 122.961, 113.8575],
@@ -8,13 +8,13 @@ preprocess_cfg = dict(
     to_rgb=False)
 
 train_pipeline = [
-    dict(type='mmcls.RandomCrop', crop_size=32, padding=4),
-    dict(type='mmcls.RandomFlip', prob=0.5, direction='horizontal'),
-    dict(type='mmcls.PackClsInputs'),
+    dict(type='mmpretrain.RandomCrop', crop_size=32, padding=4),
+    dict(type='mmpretrain.RandomFlip', prob=0.5, direction='horizontal'),
+    dict(type='mmpretrain.PackInputs'),
 ]
 
 test_pipeline = [
-    dict(type='mmcls.PackClsInputs'),
+    dict(type='mmpretrain.PackInputs'),
 ]
 
 train_dataloader = dict(
@@ -26,7 +26,7 @@ train_dataloader = dict(
         indices=-25000,
         test_mode=False,
         pipeline=train_pipeline),
-    sampler=dict(type='mmcls.DefaultSampler', shuffle=True),
+    sampler=dict(type='mmpretrain.DefaultSampler', shuffle=True),
     persistent_workers=True,
 )
 
@@ -38,10 +38,10 @@ val_dataloader = dict(
         data_prefix='data/cifar10/',
         test_mode=True,
         pipeline=test_pipeline),
-    sampler=dict(type='mmcls.DefaultSampler', shuffle=False),
+    sampler=dict(type='mmpretrain.DefaultSampler', shuffle=False),
     persistent_workers=True,
 )
-val_evaluator = dict(type='mmcls.Accuracy', topk=(1, ))
+val_evaluator = dict(type='mmpretrain.Accuracy', topk=(1, ))
 
 test_dataloader = val_dataloader
 test_evaluator = val_evaluator
@@ -51,16 +51,16 @@ optim_wrapper = dict(
     constructor='mmrazor.SeparateOptimWrapperConstructor',
     architecture=dict(
         optimizer=dict(
-            type='mmcls.SGD', lr=0.025, momentum=0.9, weight_decay=3e-4),
+            type='mmpretrain.SGD', lr=0.025, momentum=0.9, weight_decay=3e-4),
         clip_grad=dict(max_norm=5, norm_type=2)),
     mutator=dict(
-        optimizer=dict(type='mmcls.Adam', lr=3e-4, weight_decay=1e-3)))
+        optimizer=dict(type='mmpretrain.Adam', lr=3e-4, weight_decay=1e-3)))
 
 search_epochs = 50
 # leanring policy
 param_scheduler = [
     dict(
-        type='mmcls.CosineAnnealingLR',
+        type='mmpretrain.CosineAnnealingLR',
         T_max=search_epochs,
         eta_min=1e-3,
         begin=0,
@@ -79,7 +79,7 @@ train_cfg = dict(
             indices=25000,
             test_mode=False,
             pipeline=train_pipeline),
-        sampler=dict(type='mmcls.DefaultSampler', shuffle=True),
+        sampler=dict(type='mmpretrain.DefaultSampler', shuffle=True),
         persistent_workers=True,
     ),
     max_epochs=search_epochs)

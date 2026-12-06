@@ -6,9 +6,9 @@ import os.path as osp
 import unittest
 
 import torch
-from mmcls.structures import ClsDataSample
 from mmengine import MessageHub
 from mmengine.model import BaseModel
+from mmpretrain.structures import DataSample
 
 from mmrazor.models.algorithms.pruning.dcff import DCFF
 from mmrazor.models.algorithms.pruning.ite_prune_algorithm import \
@@ -29,7 +29,7 @@ class ImageClassifierPseudoLoss:
 
 
 MODEL_CFG = dict(
-    _scope_='mmcls',
+    _scope_='mmpretrain',
     type='ImageClassifier',
     backbone=dict(
         type='ResNet',
@@ -82,8 +82,7 @@ class TestDCFFAlgorithm(unittest.TestCase):
     def fake_cifar_data(self):
         imgs = torch.randn(16, 3, 32, 32).to(DEVICE)
         data_samples = [
-            ClsDataSample().set_gt_label(torch.randint(0, 10,
-                                                       (16, ))).to(DEVICE)
+            DataSample().set_gt_label(torch.randint(0, 10, (16, ))).to(DEVICE)
         ]
 
         return {'inputs': imgs, 'data_samples': data_samples}

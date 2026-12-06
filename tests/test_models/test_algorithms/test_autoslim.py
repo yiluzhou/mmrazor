@@ -8,8 +8,8 @@ from unittest.mock import Mock
 import pytest
 import torch
 import torch.distributed as dist
-from mmcls.structures import ClsDataSample
 from mmengine.optim import build_optim_wrapper
+from mmpretrain.structures import DataSample
 
 from mmrazor import digit_version
 from mmrazor.models.algorithms import AutoSlim, AutoSlimDDP
@@ -18,15 +18,15 @@ MUTATOR_TYPE = Union[torch.nn.Module, Dict]
 DISTILLER_TYPE = Union[torch.nn.Module, Dict]
 
 ARCHITECTURE_CFG = dict(
-    _scope_='mmcls',
+    _scope_='mmpretrain',
     type='ImageClassifier',
     backbone=dict(type='MobileNetV2', widen_factor=1.5),
     neck=dict(type='GlobalAveragePooling'),
     head=dict(
-        type='mmcls.LinearClsHead',
+        type='mmpretrain.LinearClsHead',
         num_classes=1000,
         in_channels=1920,
-        loss=dict(type='mmcls.CrossEntropyLoss', loss_weight=1.0),
+        loss=dict(type='mmpretrain.CrossEntropyLoss', loss_weight=1.0),
         topk=(1, 5)))
 
 ONESHOT_MUTABLE_CFG = dict(
@@ -62,7 +62,7 @@ DISTILLER_CFG = dict(
 
 OPTIM_WRAPPER_CFG = dict(
     optimizer=dict(
-        type='mmcls.SGD',
+        type='mmpretrain.SGD',
         lr=0.5,
         momentum=0.9,
         weight_decay=4e-05,
@@ -82,7 +82,7 @@ class ToyDataPreprocessor(torch.nn.Module):
     def forward(
             self,
             data: Dict,
-            training: bool = True) -> Tuple[torch.Tensor, List[ClsDataSample]]:
+            training: bool = True) -> Tuple[torch.Tensor, List[DataSample]]:
         return data
 
 
@@ -95,8 +95,8 @@ class TestAutoSlim(TestCase):
     def _prepare_fake_data(self) -> Dict:
         imgs = torch.randn(16, 3, 224, 224).to(self.device)
         data_samples = [
-            ClsDataSample().set_gt_label(torch.randint(0, 1000,
-                                                       (16, ))).to(self.device)
+            DataSample().set_gt_label(torch.randint(0, 1000,
+                                                    (16, ))).to(self.device)
         ]
 
         return {'inputs': imgs, 'data_samples': data_samples}

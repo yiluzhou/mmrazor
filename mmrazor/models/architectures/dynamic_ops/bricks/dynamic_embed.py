@@ -6,10 +6,10 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 try:
-    from mmcls.models.utils import PatchEmbed
+    from mmpretrain.models.utils import PatchEmbed
 except ImportError:
     from mmrazor.utils import get_placeholder
-    PatchEmbed = get_placeholder('mmcls')
+    PatchEmbed = get_placeholder('mmpretrain')
 from mmengine import print_log
 from torch import Tensor
 
@@ -24,7 +24,7 @@ class DynamicPatchEmbed(PatchEmbed, DynamicChannelMixin):
 
     Note:
         Arguments for ``__init__`` of ``DynamicPatchEmbed`` is totally same as
-        :obj:`mmcls.models.utils.PatchEmbed`.
+        :obj:`mmpretrain.models.utils.PatchEmbed`.
     Attributes:
         mutable_attrs (ModuleDict[str, BaseMutable]): Mutable attributes,
             such as `embed_dims`. The key of the dict must in

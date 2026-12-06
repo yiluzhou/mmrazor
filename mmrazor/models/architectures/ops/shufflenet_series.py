@@ -8,10 +8,10 @@ from mmrazor.registry import MODELS
 from .base import BaseOP
 
 try:
-    from mmcls.models.utils import channel_shuffle
+    from mmpretrain.models.utils import channel_shuffle
 except ImportError:
     from mmrazor.utils import get_placeholder
-    channel_shuffle = get_placeholder('mmcls')
+    channel_shuffle = get_placeholder('mmpretrain')
 
 
 @MODELS.register_module()

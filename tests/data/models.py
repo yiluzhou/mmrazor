@@ -624,7 +624,7 @@ class SelfAttention(nn.Module):
 
 def MMClsResNet18()  -> BaseModel:
     model_cfg = dict(
-        _scope_='mmcls',
+        _scope_='mmpretrain',
         type='ImageClassifier',
         backbone=dict(
             type='ResNet',

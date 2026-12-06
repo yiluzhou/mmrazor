@@ -1,7 +1,7 @@
 # dataset settings
-dataset_type = 'mmcls.ImageNet'
+dataset_type = 'mmpretrain.ImageNet'
 data_preprocessor = dict(
-    type='mmcls.ClsDataPreprocessor',
+    type='mmpretrain.ClsDataPreprocessor',
     # RGB format normalization parameters
     mean=[123.675, 116.28, 103.53],
     std=[58.395, 57.12, 57.375],
@@ -10,17 +10,17 @@ data_preprocessor = dict(
 )
 
 train_pipeline = [
-    dict(type='mmcls.LoadImageFromFile'),
-    dict(type='mmcls.RandomResizedCrop', scale=224),
-    dict(type='mmcls.RandomFlip', prob=0.5, direction='horizontal'),
-    dict(type='mmcls.PackClsInputs'),
+    dict(type='mmpretrain.LoadImageFromFile'),
+    dict(type='mmpretrain.RandomResizedCrop', scale=224),
+    dict(type='mmpretrain.RandomFlip', prob=0.5, direction='horizontal'),
+    dict(type='mmpretrain.PackInputs'),
 ]
 
 test_pipeline = [
-    dict(type='mmcls.LoadImageFromFile'),
-    dict(type='mmcls.ResizeEdge', scale=256, edge='short'),
-    dict(type='mmcls.CenterCrop', crop_size=224),
-    dict(type='mmcls.PackClsInputs'),
+    dict(type='mmpretrain.LoadImageFromFile'),
+    dict(type='mmpretrain.ResizeEdge', scale=256, edge='short'),
+    dict(type='mmpretrain.CenterCrop', crop_size=224),
+    dict(type='mmpretrain.PackInputs'),
 ]
 
 train_dataloader = dict(
@@ -32,7 +32,7 @@ train_dataloader = dict(
         ann_file='meta/train.txt',
         data_prefix='train',
         pipeline=train_pipeline),
-    sampler=dict(type='mmcls.DefaultSampler', shuffle=True),
+    sampler=dict(type='mmpretrain.DefaultSampler', shuffle=True),
     persistent_workers=True,
 )
 
@@ -45,10 +45,10 @@ val_dataloader = dict(
         ann_file='meta/val.txt',
         data_prefix='val',
         pipeline=test_pipeline),
-    sampler=dict(type='mmcls.DefaultSampler', shuffle=False),
+    sampler=dict(type='mmpretrain.DefaultSampler', shuffle=False),
     persistent_workers=True,
 )
-val_evaluator = dict(type='mmcls.Accuracy', topk=(1, 5))
+val_evaluator = dict(type='mmpretrain.Accuracy', topk=(1, 5))
 
 # If you want standard test, please manually configure the test dataset
 test_dataloader = val_dataloader
@@ -61,32 +61,34 @@ optim_wrapper = dict(
     constructor='mmrazor.SeparateOptimWrapperConstructor',
     architecture=dict(
         optimizer=dict(
-            type='mmcls.SGD', lr=0.5, momentum=0.9, weight_decay=4e-5),
+            type='mmpretrain.SGD', lr=0.5, momentum=0.9, weight_decay=4e-5),
         paramwise_cfg=paramwise_cfg),
     mutator=dict(
         optimizer=dict(
-            type='mmcls.Adam', lr=0.001, weight_decay=0.0, betas=(0.5,
-                                                                  0.999))))
+            type='mmpretrain.Adam',
+            lr=0.001,
+            weight_decay=0.0,
+            betas=(0.5, 0.999))))
 
 search_epochs = 85
 # leanring policy
 param_scheduler = dict(
     architecture=[
         dict(
-            type='mmcls.LinearLR',
+            type='mmpretrain.LinearLR',
             end=5,
             start_factor=0.2,
             by_epoch=True,
             convert_to_iter_based=True),
         dict(
-            type='mmcls.CosineAnnealingLR',
+            type='mmpretrain.CosineAnnealingLR',
             T_max=240,
             begin=5,
             end=search_epochs,
             by_epoch=True,
             convert_to_iter_based=True),
         dict(
-            type='mmcls.CosineAnnealingLR',
+            type='mmpretrain.CosineAnnealingLR',
             T_max=160,
             begin=search_epochs,
             end=240,

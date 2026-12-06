@@ -1,5 +1,5 @@
 # dataset settings
-dataset_type = 'mmcls.ImageNet'
+dataset_type = 'mmpretrain.ImageNet'
 preprocess_cfg = dict(
     # RGB format normalization parameters
     mean=[123.675, 116.28, 103.53],
@@ -13,64 +13,73 @@ bgr_std = preprocess_cfg['std'][::-1]
 
 # Refers to `_RAND_INCREASING_TRANSFORMS` in pytorch-image-models
 rand_increasing_policies = [
-    dict(type='mmcls.AutoContrast'),
-    dict(type='mmcls.Equalize'),
-    dict(type='mmcls.Invert'),
-    dict(type='mmcls.Rotate', magnitude_key='angle', magnitude_range=(0, 30)),
-    dict(type='mmcls.Posterize', magnitude_key='bits', magnitude_range=(4, 0)),
-    dict(type='mmcls.Solarize', magnitude_key='thr', magnitude_range=(256, 0)),
+    dict(type='mmpretrain.AutoContrast'),
+    dict(type='mmpretrain.Equalize'),
+    dict(type='mmpretrain.Invert'),
     dict(
-        type='mmcls.SolarizeAdd',
+        type='mmpretrain.Rotate',
+        magnitude_key='angle',
+        magnitude_range=(0, 30)),
+    dict(
+        type='mmpretrain.Posterize',
+        magnitude_key='bits',
+        magnitude_range=(4, 0)),
+    dict(
+        type='mmpretrain.Solarize',
+        magnitude_key='thr',
+        magnitude_range=(256, 0)),
+    dict(
+        type='mmpretrain.SolarizeAdd',
         magnitude_key='magnitude',
         magnitude_range=(0, 110)),
     dict(
-        type='mmcls.ColorTransform',
+        type='mmpretrain.ColorTransform',
         magnitude_key='magnitude',
         magnitude_range=(0, 0.9)),
     dict(
-        type='mmcls.Contrast',
+        type='mmpretrain.Contrast',
         magnitude_key='magnitude',
         magnitude_range=(0, 0.9)),
     dict(
-        type='mmcls.Brightness',
+        type='mmpretrain.Brightness',
         magnitude_key='magnitude',
         magnitude_range=(0, 0.9)),
     dict(
-        type='mmcls.Sharpness',
+        type='mmpretrain.Sharpness',
         magnitude_key='magnitude',
         magnitude_range=(0, 0.9)),
     dict(
-        type='mmcls.Shear',
+        type='mmpretrain.Shear',
         magnitude_key='magnitude',
         magnitude_range=(0, 0.3),
         direction='horizontal'),
     dict(
-        type='mmcls.Shear',
+        type='mmpretrain.Shear',
         magnitude_key='magnitude',
         magnitude_range=(0, 0.3),
         direction='vertical'),
     dict(
-        type='mmcls.Translate',
+        type='mmpretrain.Translate',
         magnitude_key='magnitude',
         magnitude_range=(0, 0.45),
         direction='horizontal'),
     dict(
-        type='mmcls.Translate',
+        type='mmpretrain.Translate',
         magnitude_key='magnitude',
         magnitude_range=(0, 0.45),
         direction='vertical')
 ]
 
 train_pipeline = [
-    dict(type='mmcls.LoadImageFromFile'),
+    dict(type='mmpretrain.LoadImageFromFile'),
     dict(
-        type='mmcls.RandomResizedCrop',
+        type='mmpretrain.RandomResizedCrop',
         scale=224,
         backend='pillow',
         interpolation='bicubic'),
-    dict(type='mmcls.RandomFlip', prob=0.5, direction='horizontal'),
+    dict(type='mmpretrain.RandomFlip', prob=0.5, direction='horizontal'),
     dict(
-        type='mmcls.RandAugment',
+        type='mmpretrain.RandAugment',
         policies=rand_increasing_policies,
         num_policies=2,
         total_level=10,
@@ -79,26 +88,26 @@ train_pipeline = [
         hparams=dict(
             pad_val=[round(x) for x in bgr_mean], interpolation='bicubic')),
     dict(
-        type='mmcls.RandomErasing',
+        type='mmpretrain.RandomErasing',
         erase_prob=0.25,
         mode='rand',
         min_area_ratio=0.02,
         max_area_ratio=1 / 3,
         fill_color=bgr_mean,
         fill_std=bgr_std),
-    dict(type='mmcls.PackClsInputs'),
+    dict(type='mmpretrain.PackInputs'),
 ]
 
 test_pipeline = [
-    dict(type='mmcls.LoadImageFromFile'),
+    dict(type='mmpretrain.LoadImageFromFile'),
     dict(
-        type='mmcls.ResizeEdge',
+        type='mmpretrain.ResizeEdge',
         scale=248,
         edge='short',
         backend='pillow',
         interpolation='bicubic'),
-    dict(type='mmcls.CenterCrop', crop_size=224),
-    dict(type='mmcls.PackClsInputs')
+    dict(type='mmpretrain.CenterCrop', crop_size=224),
+    dict(type='mmpretrain.PackInputs')
 ]
 
 train_dataloader = dict(
@@ -110,7 +119,7 @@ train_dataloader = dict(
         ann_file='meta/train.txt',
         data_prefix='train',
         pipeline=train_pipeline),
-    sampler=dict(type='mmcls.RepeatAugSampler'),
+    sampler=dict(type='mmpretrain.RepeatAugSampler'),
     persistent_workers=True,
 )
 
@@ -123,10 +132,10 @@ val_dataloader = dict(
         ann_file='meta/val.txt',
         data_prefix='val',
         pipeline=test_pipeline),
-    sampler=dict(type='mmcls.DefaultSampler', shuffle=False),
+    sampler=dict(type='mmpretrain.DefaultSampler', shuffle=False),
     persistent_workers=True,
 )
-val_evaluator = dict(type='mmcls.Accuracy', topk=(1, 5))
+val_evaluator = dict(type='mmpretrain.Accuracy', topk=(1, 5))
 
 # If you want standard test, please manually configure the test dataset
 test_dataloader = val_dataloader

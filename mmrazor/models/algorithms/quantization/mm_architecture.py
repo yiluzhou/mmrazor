@@ -236,11 +236,11 @@ class MMArchitectureQuant(BaseAlgorithm):
         rewritten by mmdeploy to build quantized models. However not all the
         functions rewritten by mmdeploy need to be rewritten in mmrazor. For
         example, mmdeploy rewrite
-        `mmcls.models.classifiers.ImageClassifier.forward` and
-        `mmcls.models.classifiers.BaseClassifier.forward` for deployment. But
-        they can't be rewritten by mmrazor as ptq and qat are done in mmrazor.
-        So to ensure ptq and qat proceed normally, we have to remove these
-        record from `RewriterContext._rewriter_manager`.
+        `mmpretrain.models.classifiers.ImageClassifier.forward` and
+        `mmpretrain.models.classifiers.BaseClassifier.forward` for deployment.
+        But they can't be rewritten by mmrazor as ptq and qat are done in
+        mmrazor. So to ensure ptq and qat proceed normally, we have to remove
+        these record from `RewriterContext._rewriter_manager`.
 
         Args:
             rewriter_context (RewriterContext): The RewriterContext used in

@@ -133,10 +133,10 @@ DEPLOY_CFG = ConfigDict(
     backend_config=dict(
         type='openvino',
         model_inputs=[dict(opt_shapes=dict(input=[1, 3, 224, 224]))]),
-    codebase_config=dict(type='mmcls', task='Classification'),
+    codebase_config=dict(type='mmpretrain', task='Classification'),
     function_record_to_pop=[
-        'mmcls.models.classifiers.ImageClassifier.forward',
-        'mmcls.models.classifiers.BaseClassifier.forward'
+        'mmpretrain.models.classifiers.ImageClassifier.forward',
+        'mmpretrain.models.classifiers.BaseClassifier.forward'
     ],
 )
 

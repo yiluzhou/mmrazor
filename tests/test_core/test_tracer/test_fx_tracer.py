@@ -2,7 +2,7 @@
 import unittest
 from functools import partial
 
-from mmcls.models.classifiers.image import ImageClassifier
+from mmpretrain.models.classifiers.image import ImageClassifier
 
 from mmrazor.utils import get_placeholder
 

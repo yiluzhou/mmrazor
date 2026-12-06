@@ -10,11 +10,11 @@ from unittest.mock import Mock
 
 import torch
 import torch.nn as nn
-# TODO: The argument `out_file` has not been supported in MMEngine yet.
-#  Temporarily, we use `ClsVisualizer` here
-from mmcls.visualization import ClsVisualizer
 from mmengine import ConfigDict
 from mmengine.model import BaseModel
+# TODO: The argument `out_file` has not been supported in MMEngine yet.
+#  Temporarily, we use `UniversalVisualizer` here
+from mmpretrain.visualization import UniversalVisualizer
 
 from mmrazor.engine.hooks import RazorVisualizationHook
 
@@ -30,7 +30,7 @@ class ToyModel(BaseModel):
 
     def __init__(self):
         data_preprocessor = dict(
-            type='mmcls.ClsDataPreprocessor',
+            type='mmpretrain.ClsDataPreprocessor',
             # RGB format normalization parameters
             mean=[123.675, 116.28, 103.53],
             std=[58.395, 57.12, 57.375],
@@ -52,13 +52,13 @@ class TestVisualizationHook(TestCase):
 
     def setUp(self) -> None:
         # TODO: The argument `out_file` has not been supported in MMEngine yet.
-        #  Temporarily, we use `ClsVisualizer` here
-        ClsVisualizer.get_instance('visualizer')
+        #  Temporarily, we use `UniversalVisualizer` here
+        UniversalVisualizer.get_instance('visualizer')
 
         test_pipeline = [
             dict(type='LoadImageFromFile'),
             dict(type='Resize', scale=(1333, 800), keep_ratio=True),
-            dict(type='mmcls.PackClsInputs')
+            dict(type='mmpretrain.PackInputs')
         ]
 
         self.runner = Mock()

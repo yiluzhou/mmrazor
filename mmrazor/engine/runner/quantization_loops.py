@@ -234,14 +234,14 @@ class QATValLoop(ValLoop):
         super().__init__(runner, dataloader, evaluator, fp16)
         if self.runner.distributed:
             assert hasattr(self.runner.model.module, 'architecture')
-            # TODO: remove hard code after mmcls add data_preprocessor
+            # TODO: remove hard code after mmpretrain add data_preprocessor
             data_preprocessor = self.runner.model.module.data_preprocessor
             self.architecture = self.runner.model.module.architecture
             self.architecture.data_preprocessor = data_preprocessor
 
         else:
             assert hasattr(self.runner.model, 'architecture')
-            # TODO: remove hard code after mmcls add data_preprocessor
+            # TODO: remove hard code after mmpretrain add data_preprocessor
             data_preprocessor = self.runner.model.data_preprocessor
             self.architecture = self.runner.model.architecture
             self.architecture.data_preprocessor = data_preprocessor

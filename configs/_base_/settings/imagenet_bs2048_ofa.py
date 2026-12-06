@@ -1,9 +1,9 @@
 # dataset settings
-dataset_type = 'mmcls.ImageNet'
+dataset_type = 'mmpretrain.ImageNet'
 
 # data preprocessor
 data_preprocessor = dict(
-    type='mmcls.ClsDataPreprocessor',
+    type='mmpretrain.ClsDataPreprocessor',
     # RGB format normalization parameters
     mean=[123.675, 116.28, 103.53],
     std=[58.395, 57.12, 57.375],
@@ -20,23 +20,23 @@ extra_params = dict(
 )
 
 train_pipeline = [
-    dict(type='mmcls.LoadImageFromFile'),
-    dict(type='mmcls.RandomResizedCrop', scale=224),
-    dict(type='mmcls.RandomFlip', prob=0.5, direction='horizontal'),
-    dict(type='mmcls.ColorJitter', brightness=0.1254, saturation=0.5),
-    dict(type='mmcls.PackClsInputs'),
+    dict(type='mmpretrain.LoadImageFromFile'),
+    dict(type='mmpretrain.RandomResizedCrop', scale=224),
+    dict(type='mmpretrain.RandomFlip', prob=0.5, direction='horizontal'),
+    dict(type='mmpretrain.ColorJitter', brightness=0.1254, saturation=0.5),
+    dict(type='mmpretrain.PackInputs'),
 ]
 
 test_pipeline = [
-    dict(type='mmcls.LoadImageFromFile'),
+    dict(type='mmpretrain.LoadImageFromFile'),
     dict(
-        type='mmcls.ResizeEdge',
+        type='mmpretrain.ResizeEdge',
         scale=256,
         edge='short',
         backend='pillow',
         interpolation='bilinear'),
-    dict(type='mmcls.CenterCrop', crop_size=224),
-    dict(type='mmcls.PackClsInputs')
+    dict(type='mmpretrain.CenterCrop', crop_size=224),
+    dict(type='mmpretrain.PackInputs')
 ]
 
 train_dataloader = dict(
@@ -48,7 +48,7 @@ train_dataloader = dict(
         ann_file='meta/train.txt',
         data_prefix='train',
         pipeline=train_pipeline),
-    sampler=dict(type='mmcls.RepeatAugSampler', shuffle=True),
+    sampler=dict(type='mmpretrain.RepeatAugSampler', shuffle=True),
     persistent_workers=True,
 )
 
@@ -61,10 +61,10 @@ val_dataloader = dict(
         ann_file='meta/val.txt',
         data_prefix='val',
         pipeline=test_pipeline),
-    sampler=dict(type='mmcls.DefaultSampler', shuffle=False),
+    sampler=dict(type='mmpretrain.DefaultSampler', shuffle=False),
     persistent_workers=True,
 )
-val_evaluator = dict(type='mmcls.Accuracy', topk=(1, 5))
+val_evaluator = dict(type='mmpretrain.Accuracy', topk=(1, 5))
 
 # If you want standard test, please manually configure the test dataset
 test_dataloader = val_dataloader

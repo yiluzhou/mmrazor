@@ -6,10 +6,10 @@ import torch.nn.functional as F
 from mmrazor.registry import MODELS
 
 try:
-    from mmcls.models.losses.cross_entropy_loss import soft_cross_entropy
+    from mmpretrain.models.losses.cross_entropy_loss import soft_cross_entropy
 except ImportError:
     from mmrazor.utils import get_placeholder
-    soft_cross_entropy = get_placeholder('mmcls')
+    soft_cross_entropy = get_placeholder('mmpretrain')
 
 
 @MODELS.register_module()

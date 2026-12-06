@@ -93,7 +93,7 @@ class TestRegistry(TestCase):
             # use mmrazor's build_func
             type='mmrazor.sub_model',
             cfg=dict(
-                cfg_path='mmcls::resnet/resnet50_8xb32_in1k.py',
+                cfg_path='mmpretrain::resnet/resnet50_8xb32_in1k.py',
                 pretrained=False),
             fix_subnet=mutator_cfg,
             mode='mutator',
@@ -111,7 +111,7 @@ class TestRegistry(TestCase):
             # use mmrazor's build_func
             type='mmrazor.sub_model',
             cfg=dict(
-                cfg_path='mmcls::resnet/resnet50_8xb32_in1k.py',
+                cfg_path='mmpretrain::resnet/resnet50_8xb32_in1k.py',
                 pretrained=False),
             fix_subnet=mutator_cfg,
             mode='mutator',
@@ -131,7 +131,7 @@ class TestRegistry(TestCase):
             # use mmrazor's build_func
             type='mmrazor.sub_model',
             cfg=dict(
-                cfg_path='mmcls::resnet/resnet50_8xb32_in1k.py',
+                cfg_path='mmpretrain::resnet/resnet50_8xb32_in1k.py',
                 pretrained=False),
             fix_subnet=mutator_cfg,
             mode='mutable',

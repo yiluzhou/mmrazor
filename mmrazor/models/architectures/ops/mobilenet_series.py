@@ -12,10 +12,10 @@ from mmrazor.registry import MODELS
 from .base import BaseOP
 
 try:
-    from mmcls.models.utils import SELayer
+    from mmpretrain.models.utils import SELayer
 except ImportError:
     from mmrazor.utils import get_placeholder
-    SELayer = get_placeholder('mmcls')
+    SELayer = get_placeholder('mmpretrain')
 
 
 class ShortcutLayer(BaseOP):
