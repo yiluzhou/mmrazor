@@ -235,10 +235,9 @@ class TorchNativeQuantizer(BaseQuantizer):
         # todo: check freezebn
         self.sync_module_training_mode(graph_module, mode=True)
 
+        # positional: PyTorch 1.13 names it `graph_module`, 2.x `model`
         graph_module = _fuse_fx(
-            graph_module=graph_module,
-            is_qat=True,
-            backend_config=self.backend_config)
+            graph_module, is_qat=True, backend_config=self.backend_config)
         prepared = prepare(
             model=graph_module,
             qconfig_mapping=self.qconfig_mapping,

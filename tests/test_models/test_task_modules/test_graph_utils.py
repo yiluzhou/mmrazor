@@ -151,9 +151,7 @@ class TestGraphUtils(TestCase):
         graph_module = build_graphmodule(model_to_quantize, traced_graph)
 
         graph_module = _fuse_fx(
-            graph_module=graph_module,
-            is_qat=True,
-            backend_config=self.backend_config)
+            graph_module, is_qat=True, backend_config=self.backend_config)
         prepared = prepare(
             model=graph_module,
             qconfig_mapping=self.qconfig_mapping,
@@ -198,9 +196,7 @@ class TestGraphUtils(TestCase):
         graph_module = build_graphmodule(model_to_quantize, traced_graph)
 
         graph_module = _fuse_fx(
-            graph_module=graph_module,
-            is_qat=True,
-            backend_config=self.backend_config)
+            graph_module, is_qat=True, backend_config=self.backend_config)
         prepared = prepare(
             model=graph_module,
             qconfig_mapping=self.qconfig_mapping,
@@ -242,9 +238,7 @@ class TestGraphUtils(TestCase):
         graph_module = build_graphmodule(model_to_quantize, traced_graph)
 
         graph_module = _fuse_fx(
-            graph_module=graph_module,
-            is_qat=True,
-            backend_config=self.backend_config)
+            graph_module, is_qat=True, backend_config=self.backend_config)
         prepared = prepare(
             model=graph_module,
             qconfig_mapping=self.qconfig_mapping,
@@ -292,9 +286,7 @@ class TestGraphUtils(TestCase):
         graph_module = build_graphmodule(model_to_quantize, traced_graph)
 
         graph_module = _fuse_fx(
-            graph_module=graph_module,
-            is_qat=True,
-            backend_config=self.backend_config)
+            graph_module, is_qat=True, backend_config=self.backend_config)
         prepared = prepare(
             model=graph_module,
             qconfig_mapping=self.qconfig_mapping,
@@ -339,9 +331,7 @@ class TestGraphUtils(TestCase):
         graph_module = build_graphmodule(model_to_quantize, traced_graph)
 
         graph_module = _fuse_fx(
-            graph_module=graph_module,
-            is_qat=True,
-            backend_config=self.backend_config)
+            graph_module, is_qat=True, backend_config=self.backend_config)
         prepared = prepare(
             model=graph_module,
             qconfig_mapping=self.qconfig_mapping,
@@ -395,9 +385,7 @@ class TestGraphUtils(TestCase):
         graph_module = build_graphmodule(model_to_quantize, traced_graph)
 
         graph_module = _fuse_fx(
-            graph_module=graph_module,
-            is_qat=True,
-            backend_config=self.backend_config)
+            graph_module, is_qat=True, backend_config=self.backend_config)
         prepared = prepare(
             model=graph_module,
             qconfig_mapping=self.qconfig_mapping,
@@ -442,9 +430,7 @@ class TestGraphUtils(TestCase):
         graph_module = build_graphmodule(model_to_quantize, traced_graph)
 
         graph_module = _fuse_fx(
-            graph_module=graph_module,
-            is_qat=True,
-            backend_config=self.backend_config)
+            graph_module, is_qat=True, backend_config=self.backend_config)
         prepared = prepare(
             model=graph_module,
             qconfig_mapping=self.qconfig_mapping,
@@ -497,9 +483,7 @@ class TestGraphUtils(TestCase):
         graph_module = build_graphmodule(model_to_quantize, traced_graph)
 
         graph_module = _fuse_fx(
-            graph_module=graph_module,
-            is_qat=True,
-            backend_config=self.backend_config)
+            graph_module, is_qat=True, backend_config=self.backend_config)
         prepared = prepare(
             model=graph_module,
             qconfig_mapping=self.qconfig_mapping,

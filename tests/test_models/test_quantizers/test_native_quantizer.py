@@ -168,9 +168,7 @@ class TestTorchNativeQuantizer(TestCase):
         graph_module = build_graphmodule(toy_model, traced_graph)
 
         graph_module = _fuse_fx(
-            graph_module=graph_module,
-            is_qat=True,
-            backend_config=self.backend_config)
+            graph_module, is_qat=True, backend_config=self.backend_config)
         assert isinstance(graph_module, GraphModule)
         prepared = prepare(
             model=graph_module,
@@ -195,9 +193,7 @@ class TestTorchNativeQuantizer(TestCase):
         graph_module = build_graphmodule(toy_model, traced_graph)
 
         graph_module = _fuse_fx(
-            graph_module=graph_module,
-            is_qat=True,
-            backend_config=self.backend_config)
+            graph_module, is_qat=True, backend_config=self.backend_config)
         assert isinstance(graph_module, GraphModule)
         prepared = prepare(
             model=graph_module,
