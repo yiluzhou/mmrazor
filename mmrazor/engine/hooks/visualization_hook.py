@@ -192,14 +192,17 @@ class RazorVisualizationHook(Hook):
                         out_file = f'{stage}_data_idx_{idx}_{name}_{i}.jpg'
                         out_file = osp.join(self.out_dir, out_file)
 
-                    self._visualizer.add_datasample(
-                        f'{stage}_data_idx_{idx}_{name}_{i}',
-                        drawn_img,
-                        draw_gt=False,
-                        draw_pred=False,
-                        show=self.show,
-                        wait_time=0.1,
-                        # TODO: Supported in mmengine's Viusalizer.
-                        out_file=out_file,
-                        step=self._step)
+                    # What MMClassification's ClsVisualizer.add_datasample
+                    # did with draw_gt=False and draw_pred=False; MMEngine's
+                    # Visualizer, and MMPretrain's UniversalVisualizer, have
+                    # no ``out_file``.
+                    win_name = f'{stage}_data_idx_{idx}_{name}_{i}'
+                    if self.show:
+                        self._visualizer.show(
+                            drawn_img, win_name=win_name, wait_time=0.1)
+                    if out_file is not None:
+                        mmcv.imwrite(drawn_img[..., ::-1], out_file)
+                    else:
+                        self._visualizer.add_image(
+                            win_name, drawn_img, step=self._step)
                     self._step += 1
