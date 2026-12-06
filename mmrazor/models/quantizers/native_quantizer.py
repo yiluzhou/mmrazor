@@ -44,6 +44,7 @@ from mmrazor.models.task_modules.tracer.fx import (
 from mmrazor.models.utils import str2class
 from mmrazor.registry import MODELS
 from mmrazor.structures.quantization import BackendConfigs, QConfigHandler
+from mmrazor.utils import torch_onnx_export
 from .base import BaseQuantizer
 
 if digit_version(torch.__version__) >= digit_version('1.13.0'):
@@ -206,7 +207,7 @@ class TorchNativeQuantizer(BaseQuantizer):
                     args: Union[Tuple[Any, ...],
                                 torch.Tensor], output_path: str, **kwargs):
         """Export the onnx model that can be deployed to a native backend."""
-        torch.onnx.export(model, args, output_path, **kwargs)
+        torch_onnx_export(model, args, output_path, **kwargs)
 
     def prepare(self, model, concrete_args=None):
         """prepare graph to ObservedGraphModule.

@@ -32,6 +32,7 @@ from mmrazor.models.quantizers.exporters import (OpenVinoQuantizeExportor,
                                                  TensorRTExplicitExporter)
 from mmrazor.models.quantizers.exporters.optim_utils import ONNXOptimUtils
 from mmrazor.registry import MODELS
+from mmrazor.utils import torch_onnx_export
 
 
 class BasicBlock(nn.Module):
@@ -164,7 +165,7 @@ class TestONNXOptimUtils(TestCase):
         filename = os.path.join(self.temp_dir, filename)
         toy_model = MODELS.build(OpenVINO_ALG_CONFIG)
         observed_model = toy_model.get_deploy_model()
-        torch.onnx.export(
+        torch_onnx_export(
             observed_model,
             torch.rand(2, 3, 16, 16),
             filename,
@@ -296,7 +297,7 @@ class TestOpenVinoQuantizeExportor(TestCase):
         filename = os.path.join(self.temp_dir, filename)
         toy_model = MODELS.build(OpenVINO_ALG_CONFIG)
         observed_model = toy_model.get_deploy_model()
-        torch.onnx.export(
+        torch_onnx_export(
             observed_model,
             torch.rand(2, 3, 16, 16),
             filename,
@@ -328,7 +329,7 @@ class TestTensorRTExplicitExporter(TestCase):
         filename = os.path.join(self.temp_dir, filename)
         toy_model = MODELS.build(TensorRT_ALG_CONFIG)
         observed_model = toy_model.get_deploy_model()
-        torch.onnx.export(
+        torch_onnx_export(
             observed_model,
             torch.rand(2, 3, 16, 16),
             filename,

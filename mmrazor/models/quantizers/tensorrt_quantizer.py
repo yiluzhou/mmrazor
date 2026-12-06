@@ -4,6 +4,7 @@ from typing import Any, Optional, Tuple, Union
 import torch
 
 from mmrazor.registry import MODELS
+from mmrazor.utils import torch_onnx_export
 from .native_quantizer import TorchNativeQuantizer
 
 
@@ -48,7 +49,7 @@ class TensorRTQuantizer(TorchNativeQuantizer):
         """Export the onnx model that can be deployed to OpenVino backend."""
 
         symbolic_output_path = output_path.replace('.onnx', '_symbolic.onnx')
-        torch.onnx.export(
+        torch_onnx_export(
             model,
             args,
             symbolic_output_path,
