@@ -49,6 +49,12 @@ class DACE_with_smooth(DACE):
                  thetaU: float = 100.0):
         super(DACE_with_smooth, self).__init__(regr, corr, theta, thetaL,
                                                thetaU)
+        # pydacefit treats a float theta as one parameter, but its boxmin
+        # then calls np.where on a 0-d comparison, which NumPy 2 rejects;
+        # one-element arrays give the same model.
+        for name in ('theta', 'tl', 'tu'):
+            setattr(self, name,
+                    np.atleast_1d(np.asarray(getattr(self, name), float)))
 
     def fit(self, X, Y):
         """Build the model."""
