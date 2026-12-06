@@ -1,11 +1,11 @@
 # Customize mixed algorithms
 
-Here we show how to customize mixed algorithms with our algorithm components. We take [AutoSlim ](https://github.com/open-mmlab/mmrazor/tree/main/configs/pruning/mmcls/autoslim)as an example.
+Here we show how to customize mixed algorithms with our algorithm components. We take [AutoSlim ](https://github.com/yiluzhou/mmrazor/tree/modernize-2026/configs/pruning/mmpretrain/autoslim)as an example.
 
 ```{note}
 **Why is AutoSlim a mixed algorithm?**
 
-In [AutoSlim](https://github.com/open-mmlab/mmrazor/tree/main/configs/pruning/mmcls/autoslim), the sandwich rule and the inplace distillation will be introduced to enhance the training process, which is called as the slimmable training. The sandwich rule means that we train the model at smallest width, largest width and (n − 2) random widths, instead of n random widths. And the inplace distillation means that we use the predicted label of the model at the largest width as the training label for other widths, while for the largest width we use ground truth. So both the KD algorithm and the pruning algorithm are used in [AutoSlim](https://github.com/open-mmlab/mmrazor/tree/main/configs/pruning/mmcls/autoslim).
+In [AutoSlim](https://github.com/yiluzhou/mmrazor/tree/modernize-2026/configs/pruning/mmpretrain/autoslim), the sandwich rule and the inplace distillation will be introduced to enhance the training process, which is called as the slimmable training. The sandwich rule means that we train the model at smallest width, largest width and (n − 2) random widths, instead of n random widths. And the inplace distillation means that we use the predicted label of the model at the largest width as the training label for other widths, while for the largest width we use ground truth. So both the KD algorithm and the pruning algorithm are used in [AutoSlim](https://github.com/yiluzhou/mmrazor/tree/modernize-2026/configs/pruning/mmpretrain/autoslim).
 ```
 
 1. Register a new algorithm

@@ -24,7 +24,7 @@ For example,
 
 ```Python
 python ./tools/train.py \
-  configs/nas/mmcls/spos/spos_shufflenet_supernet_8xb128_in1k.py
+  configs/nas/mmpretrain/spos/spos_shufflenet_supernet_8xb128_in1k.py
   --work-dir $WORK_DIR
 ```
 
@@ -38,7 +38,7 @@ For example,
 
 ```Python
 python ./tools/train.py \
-  configs/nas/mmcls/spos/spos_shufflenet_search_8xb128_in1k.py \
+  configs/nas/mmpretrain/spos/spos_shufflenet_search_8xb128_in1k.py \
   --cfg-options load_from=$STEP1_CKPT \
   --work-dir $WORK_DIR
 ```
@@ -56,15 +56,15 @@ For example,
 
 ```Python
 python ./tools/train.py \
-  configs/nas/mmcls/spos/spos_shufflenet_subnet_8xb128_in1k.py \
+  configs/nas/mmpretrain/spos/spos_shufflenet_subnet_8xb128_in1k.py \
   --work-dir $WORK_DIR \
   --cfg-options algorithm.fix_subnet=$YAML_FILE_BY_STEP2
 ```
 
-We note that instead of using `--cfg-options`, you can also directly modify ``` configs/nas/mmcls/spos/``spos_shufflenet_subnet_8xb128_in1k``.py ``` like this:
+We note that instead of using `--cfg-options`, you can also directly modify ``` configs/nas/mmpretrain/spos/``spos_shufflenet_subnet_8xb128_in1k``.py ``` like this:
 
 ```Python
-fix_subnet = 'configs/nas/mmcls/spos/SPOS_SHUFFLENETV2_330M_IN1k_PAPER.yaml'
+fix_subnet = 'configs/nas/mmpretrain/spos/SPOS_SHUFFLENETV2_330M_IN1k_PAPER.yaml'
 model = dict(fix_subnet=fix_subnet)
 ```
 
@@ -86,7 +86,7 @@ For example, the default `_channel_cfg_paths` is set in the config below.
 
 ```Python
 python ./tools/train.py \
-  configs/pruning/mmcls/autoslim/autoslim_mbv2_1.5x_subnet_8xb256_in1k_flops-530M.py \
+  configs/pruning/mmpretrain/autoslim/autoslim_mbv2_1.5x_subnet_8xb256_in1k_flops-530M.py \
   --work-dir your_work_dir
 ```
 
@@ -102,6 +102,6 @@ For example,
 
 ```Python
 python ./tools/train.py \
-  configs/distill/mmcls/kd/kd_logits_r34_r18_8xb32_in1k.py \
+  configs/distill/mmpretrain/kd/kd_logits_r34_r18_8xb32_in1k.py \
   --work-dir your_work_dir
 ```

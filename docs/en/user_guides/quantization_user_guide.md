@@ -83,7 +83,7 @@ Let us take `resnet50` as an example to show how to handle case 2.
 ```Python
 _base_ = [
     'mmcls::resnet/resnet18_8xb32_in1k.py',
-    '../../deploy_cfgs/mmcls/classification_openvino_dynamic-224x224.py'
+    '../../deploy_cfgs/mmpretrain/classification_openvino_dynamic-224x224.py'
 ]
 
 val_dataloader = dict(batch_size=32)

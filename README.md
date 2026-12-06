@@ -111,24 +111,24 @@ Supported algorithms:
 <details open>
 <summary>Neural Architecture Search</summary>
 
-- [x] [DARTS(ICLR'2019)](configs/nas/mmcls/darts)
+- [x] [DARTS(ICLR'2019)](configs/nas/mmpretrain/darts)
 
 - [x] [DetNAS(NeurIPS'2019)](configs/nas/mmdet/detnas)
 
-- [x] [SPOS(ECCV'2020)](configs/nas/mmcls/spos)
+- [x] [SPOS(ECCV'2020)](configs/nas/mmpretrain/spos)
 
 </details>
 
 <details open>
 <summary>Pruning</summary>
 
-- [x] [AutoSlim(NeurIPS'2019)](/configs/pruning/mmcls/autoslim)
+- [x] [AutoSlim(NeurIPS'2019)](/configs/pruning/mmpretrain/autoslim)
 
-- [x] [L1-norm](/configs/pruning/mmcls/l1-norm)
+- [x] [L1-norm](/configs/pruning/mmpretrain/l1-norm)
 
 - [x] [Group Fisher](/configs/pruning/base/group_fisher)
 
-- [x] [DMCP](/configs/pruning/mmcls/dmcp)
+- [x] [DMCP](/configs/pruning/mmpretrain/dmcp)
 
 </details>
 
@@ -137,29 +137,29 @@ Supported algorithms:
 
 - [x] [CWD(ICCV'2021)](/configs/distill/mmdet/cwd)
 
-- [x] [WSLD(ICLR'2021)](/configs/distill/mmcls/wsld)
+- [x] [WSLD(ICLR'2021)](/configs/distill/mmpretrain/wsld)
 
-- [x] [ABLoss](/configs/distill/mmcls/abloss)
+- [x] [ABLoss](/configs/distill/mmpretrain/abloss)
 
-- [x] [BYOT](/configs/distill/mmcls/byot)
+- [x] [BYOT](/configs/distill/mmpretrain/byot)
 
-- [x] [DAFL](/configs/distill/mmcls/dafl)
+- [x] [DAFL](/configs/distill/mmpretrain/dafl)
 
-- [x] [DFAD](/configs/distill/mmcls/dfad)
+- [x] [DFAD](/configs/distill/mmpretrain/dfad)
 
-- [x] [DKD](/configs/distill/mmcls/dkd)
+- [x] [DKD](/configs/distill/mmpretrain/dkd)
 
-- [x] [Factor Transfer](/configs/distill/mmcls/factor_transfer)
+- [x] [Factor Transfer](/configs/distill/mmpretrain/factor_transfer)
 
-- [x] [FitNets](/configs/distill/mmcls/fitnets)
+- [x] [FitNets](/configs/distill/mmpretrain/fitnets)
 
-- [x] [KD](/configs/distill/mmcls/kd)
+- [x] [KD](/configs/distill/mmpretrain/kd)
 
-- [x] [OFD](/configs/distill/mmcls/ofd)
+- [x] [OFD](/configs/distill/mmpretrain/ofd)
 
-- [x] [RKD](/configs/distill/mmcls/rkd)
+- [x] [RKD](/configs/distill/mmpretrain/rkd)
 
-- [x] [ZSKT](/configs/distill/mmcls/zskt)
+- [x] [ZSKT](/configs/distill/mmpretrain/zskt)
 
 - [x] [FBKD](/configs/distill/mmdet/fbkd)
 

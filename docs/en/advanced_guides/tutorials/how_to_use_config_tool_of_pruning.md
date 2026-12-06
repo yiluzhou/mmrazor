@@ -142,7 +142,7 @@ optional arguments:
 Take the algorithm Slimmable Network as an example.
 
 ```shell
-python ./tools/pruning/get_channel_units.py ./configs/pruning/mmcls/autoslim/autoslim_mbv2_1.5x_slimmable_subnet_8xb256_in1k.py
+python ./tools/pruning/get_channel_units.py ./configs/pruning/mmpretrain/autoslim/autoslim_mbv2_1.5x_slimmable_subnet_8xb256_in1k.py
 
 # {
 #     "type":"SlimmableChannelMutator",
@@ -171,7 +171,7 @@ python ./tools/pruning/get_channel_units.py ./configs/pruning/mmcls/autoslim/aut
 The '-i' flag will return the config with the initialization arguments.
 
 ```shell
-python ./tools/pruning/get_channel_units.py -i ./configs/pruning/mmcls/autoslim/autoslim_mbv2_1.5x_slimmable_subnet_8xb256_in1k.py
+python ./tools/pruning/get_channel_units.py -i ./configs/pruning/mmpretrain/autoslim/autoslim_mbv2_1.5x_slimmable_subnet_8xb256_in1k.py
 
 # {
 #     "type":"SlimmableChannelMutator",
@@ -207,7 +207,7 @@ python ./tools/pruning/get_channel_units.py -i ./configs/pruning/mmcls/autoslim/
 With "--choice" flag, it will return the choice template, a dict which uses unit_name as key, and use the choice value as value.
 
 ```shell
-python ./tools/pruning/get_channel_units.py -i ./configs/pruning/mmcls/autoslim/autoslim_mbv2_1.5x_slimmable_subnet_8xb256_in1k.py --choice
+python ./tools/pruning/get_channel_units.py -i ./configs/pruning/mmpretrain/autoslim/autoslim_mbv2_1.5x_slimmable_subnet_8xb256_in1k.py --choice
 
 # {
 #     "backbone.conv1.conv_(0, 48)_48":32,

@@ -16,9 +16,9 @@ For example,
 
 ```Python
 python tools/test.py \
-  configs/nas/mmcls/spos/spos_subnet_shufflenetv2_8xb128_in1k.py \
+  configs/nas/mmpretrain/spos/spos_subnet_shufflenetv2_8xb128_in1k.py \
   your_subnet_checkpoint_path \
-  --cfg-options algorithm.fix_subnet=configs/nas/mmcls/spos/SPOS_SHUFFLENETV2_330M_IN1k_PAPER.yaml
+  --cfg-options algorithm.fix_subnet=configs/nas/mmpretrain/spos/SPOS_SHUFFLENETV2_330M_IN1k_PAPER.yaml
 ```
 
 ### Pruning
@@ -58,7 +58,7 @@ For example,
 
 ```Python
 python ./tools/test.py \
-  configs/pruning/mmcls/autoslim/autoslim_mbv2__1.5x_subnet_8xb256_in1k-530M.py \
+  configs/pruning/mmpretrain/autoslim/autoslim_mbv2__1.5x_subnet_8xb256_in1k-530M.py \
   your_splitted_checkpoint_path --metrics accuracy
 ```
 
