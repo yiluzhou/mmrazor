@@ -41,7 +41,7 @@ class ToyModel_GreedySamplerTrainLoop(BaseModel):
             outputs = dict(loss=loss)
             return outputs
         elif mode == 'predict':
-            outputs = dict(log_vars=dict(a=1, b=0.5))
+            outputs = [dict(log_vars=dict(a=1, b=0.5))]
             return outputs
 
     def sample_subnet(self):
