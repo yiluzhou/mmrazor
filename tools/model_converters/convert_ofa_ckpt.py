@@ -35,7 +35,8 @@ def block2layer_index_convert(layer_depth):
 
 def main():
     args = parse_args()
-    checkpoint = torch.load(args.checkpoint, map_location='cpu')
+    checkpoint = torch.load(
+        args.checkpoint, map_location='cpu', weights_only=False)
     new_state_dict = dict()
 
     index_table = block2layer_index_convert(args.depth)

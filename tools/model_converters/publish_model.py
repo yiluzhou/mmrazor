@@ -45,7 +45,7 @@ def process_checkpoint(ckpt_path_str: str, model_name: str, timestamp: str,
 
     tmp_ckpt_path = out_dir / 'tmp.pth'
 
-    checkpoint = torch.load(ckpt_path, map_location='cpu')
+    checkpoint = torch.load(ckpt_path, map_location='cpu', weights_only=False)
     # remove optimizer for smaller file size
     if 'optimizer' in checkpoint:
         del checkpoint['optimizer']

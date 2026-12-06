@@ -133,7 +133,8 @@ class MLPHandler(BaseHandler):
     def load(self, path: str) -> None:
         """Load predictor's pretrained weights."""
         self.model.load_state_dict(
-            torch.load(path, map_location='cpu')['state_dict'])
+            torch.load(path, map_location='cpu',
+                       weights_only=False)['state_dict'])
 
     def save(self, path: str) -> str:
         """Save predictor and return saved path for diff suffix."""

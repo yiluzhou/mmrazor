@@ -18,7 +18,8 @@ def parse_args():
 
 def main():
     args = parse_args()
-    checkpoint = torch.load(args.checkpoint, map_location='cpu')
+    checkpoint = torch.load(
+        args.checkpoint, map_location='cpu', weights_only=False)
     new_state_dict = dict()
     new_meta = checkpoint['meta']
 
