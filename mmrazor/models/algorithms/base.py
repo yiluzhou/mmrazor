@@ -202,7 +202,9 @@ class BaseAlgorithm(BaseModel):
             else:
                 self.set_module_inplace_false(architecture._modules,
                                               varstr + '._modules')
-        elif isinstance(architecture, OrderedDict):
+        elif isinstance(architecture, dict):
+            # ``nn.Module._modules`` is a plain dict in recent PyTorch, an
+            # OrderedDict (a dict subclass) in older versions
             for key, value in architecture.items():
                 self.set_module_inplace_false(value, varstr + f"['{key}']")
         else:
