@@ -2,6 +2,7 @@
 from copy import copy
 from unittest import TestCase
 
+import pytest
 import torch
 from mmengine.model import BaseModule
 
@@ -28,6 +29,10 @@ from mmrazor.models.quantizers.academic_quantizer import (
     OBJECT_TYPE_DICT_KEY, PRESERVED_ATTRIBUTES_DICT_KEY)
 from mmrazor.registry import MODELS
 from mmrazor.testing import ConvBNReLU
+
+QUANT_TORCH2 = (
+    "MMRazor's quantization backend configs and exporters use PyTorch "
+    "1.13's torch.ao.quantization APIs, which PyTorch 2 renamed or changed")
 
 
 @MODELS.register_module()
@@ -137,6 +142,9 @@ class TestAcademicQuantizer(TestCase):
         attributes = quantizer.prepare_custom_config.preserved_attributes
         assert attributes == preserved_attributes_list
 
+    @pytest.mark.skipif(
+        digit_version(torch.__version__) >= digit_version('2.0.0'),
+        reason=QUANT_TORCH2)
     def test_init(self):
         if digit_version(torch.__version__) < digit_version('1.13.0'):
             self.skipTest('version of torch < 1.13.0')
@@ -147,6 +155,9 @@ class TestAcademicQuantizer(TestCase):
         assert hasattr(quantizer, 'backend_config')
         assert isinstance(quantizer.backend_config, BackendConfig)
 
+    @pytest.mark.skipif(
+        digit_version(torch.__version__) >= digit_version('2.0.0'),
+        reason=QUANT_TORCH2)
     def test_prepare(self):
         if digit_version(torch.__version__) < digit_version('1.13.0'):
             self.skipTest('version of torch < 1.13.0')

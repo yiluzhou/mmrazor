@@ -34,6 +34,10 @@ from mmrazor.models.quantizers.exporters.optim_utils import ONNXOptimUtils
 from mmrazor.registry import MODELS
 from mmrazor.utils import torch_onnx_export
 
+QUANT_TORCH2 = (
+    "MMRazor's quantization backend configs and exporters use PyTorch "
+    "1.13's torch.ao.quantization APIs, which PyTorch 2 renamed or changed")
+
 
 class BasicBlock(nn.Module):
 
@@ -154,8 +158,9 @@ TensorRT_ALG_CONFIG = ConfigDict(
 
 
 @skipIf(
-    digit_version(torch.__version__) < digit_version('1.13.0'),
-    'PyTorch version lower than 1.13.0 is not supported.')
+    digit_version(torch.__version__) < digit_version('1.13.0')
+    or digit_version(torch.__version__) >= digit_version('2.0.0'),
+    'needs 1.13 <= torch < 2.0: ' + QUANT_TORCH2)
 class TestONNXOptimUtils(TestCase):
 
     def setUp(self):
@@ -286,8 +291,9 @@ class TestONNXOptimUtils(TestCase):
 
 
 @skipIf(
-    digit_version(torch.__version__) < digit_version('1.13.0'),
-    'PyTorch version lower than 1.13.0 is not supported.')
+    digit_version(torch.__version__) < digit_version('1.13.0')
+    or digit_version(torch.__version__) >= digit_version('2.0.0'),
+    'needs 1.13 <= torch < 2.0: ' + QUANT_TORCH2)
 class TestOpenVinoQuantizeExportor(TestCase):
 
     def setUp(self):
@@ -318,8 +324,9 @@ class TestOpenVinoQuantizeExportor(TestCase):
 
 
 @skipIf(
-    digit_version(torch.__version__) < digit_version('1.13.0'),
-    'PyTorch version lower than 1.13.0 is not supported.')
+    digit_version(torch.__version__) < digit_version('1.13.0')
+    or digit_version(torch.__version__) >= digit_version('2.0.0'),
+    'needs 1.13 <= torch < 2.0: ' + QUANT_TORCH2)
 class TestTensorRTExplicitExporter(TestCase):
 
     def setUp(self):

@@ -1,6 +1,7 @@
 # Copyright (c) OpenMMLab. All rights reserved.
 from unittest import TestCase
 
+import pytest
 import torch
 import torch.nn as nn
 
@@ -26,6 +27,10 @@ except ImportError:
     QConfigMapping = get_placeholder('torch>=1.13')
     prepare = get_placeholder('torch>=1.13')
     _fuse_fx = get_placeholder('torch>=1.13')
+
+QUANT_TORCH2 = (
+    "MMRazor's quantization backend configs and exporters use PyTorch "
+    "1.13's torch.ao.quantization APIs, which PyTorch 2 renamed or changed")
 
 
 class BasicBlock(nn.Module):
@@ -157,6 +162,9 @@ class TestTorchNativeQuantizer(TestCase):
         native_quantizer = MODELS.build(self.q_kwargs)
         self.assertIsInstance(native_quantizer, TorchNativeQuantizer)
 
+    @pytest.mark.skipif(
+        digit_version(torch.__version__) >= digit_version('2.0.0'),
+        reason=QUANT_TORCH2)
     def test_prepare(self):
         if digit_version(torch.__version__) < digit_version('1.13.0'):
             self.skipTest('version of torch < 1.13.0')

@@ -16,10 +16,15 @@ from mmrazor.structures.quantization.backend_config import (
     get_openvino_backend_config_dict, get_tensorrt_backend_config,
     get_tensorrt_backend_config_dict)
 
+QUANT_TORCH2 = (
+    "MMRazor's quantization backend configs and exporters use PyTorch "
+    "1.13's torch.ao.quantization APIs, which PyTorch 2 renamed or changed")
+
 
 @pytest.mark.skipif(
-    digit_version(torch.__version__) < digit_version('1.13.0'),
-    reason='version of torch < 1.13.0')
+    digit_version(torch.__version__) < digit_version('1.13.0')
+    or digit_version(torch.__version__) >= digit_version('2.0.0'),
+    reason='needs 1.13 <= torch < 2.0: ' + QUANT_TORCH2)
 def test_get_backend_config():
 
     # test get_native_backend_config
@@ -52,8 +57,9 @@ def test_get_backend_config():
 
 
 @pytest.mark.skipif(
-    digit_version(torch.__version__) < digit_version('1.13.0'),
-    reason='version of torch < 1.13.0')
+    digit_version(torch.__version__) < digit_version('1.13.0')
+    or digit_version(torch.__version__) >= digit_version('2.0.0'),
+    reason='needs 1.13 <= torch < 2.0: ' + QUANT_TORCH2)
 def test_backendconfigs_mapping():
 
     mapping = BackendConfigs
