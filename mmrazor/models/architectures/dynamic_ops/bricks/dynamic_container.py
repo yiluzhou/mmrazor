@@ -1,4 +1,5 @@
 # Copyright (c) OpenMMLab. All rights reserved.
+from collections import OrderedDict
 from typing import Dict, Iterator, Optional, Set
 
 import torch.nn as nn
@@ -105,5 +106,7 @@ class DynamicSequential(Sequential, DynamicMixin):
     @classmethod
     def convert_from(cls, module: Sequential):
         """Convert the static Sequential to dynamic one."""
-        dynamic_m = cls(module._modules)
+        # ``_modules`` is a plain dict in recent PyTorch, which Sequential
+        # does not accept as its single argument (an OrderedDict it does)
+        dynamic_m = cls(OrderedDict(module._modules))
         return dynamic_m
