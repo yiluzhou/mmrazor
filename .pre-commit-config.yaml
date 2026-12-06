@@ -36,7 +36,7 @@ repos:
       - id: mdformat
         args: ["--number"]
         additional_dependencies:
-          - mdformat-gfm
+          - mdformat-gfm==0.3.5
           - mdformat_frontmatter
           - linkify-it-py
   - repo: https://github.com/myint/docformatter
@@ -50,7 +50,7 @@ repos:
       - id: mdformat
         args: ["--number"]
         additional_dependencies:
-          - mdformat-gfm
+          - mdformat-gfm==0.3.5
           - mdformat_frontmatter
           - linkify-it-py
   - repo: https://github.com/open-mmlab/pre-commit-hooks
@@ -60,7 +60,7 @@ repos:
     -   id: check-copyright
         args: [ "mmrazor", "tests", "tools"]
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v0.812
+    rev: v0.910
     hooks:
       - id: mypy
         exclude: |-
