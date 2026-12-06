@@ -6,7 +6,7 @@ Here we show how to apply existing algorithms to other tasks with an example of 
 >
 > DetNAS: Single Path One-Shot NAS for detection
 
-**You just need to configure the existing algorithms in your config only by replacing** **the architecture of** **mmcls** **with** **mmdet** **'s**
+**You just need to configure the existing algorithms in your config only by replacing** **the architecture of** **mmpretrain** **with** **mmdet** **'s**
 
 You can implement a new algorithm by inheriting from the existing algorithm quickly if the new task's specificity leads to the failure of applying directly.
 
@@ -18,7 +18,7 @@ SPOS config VS DetNAS config
 _base_ = [
     'mmrazor::_base_/settings/imagenet_bs1024_spos.py',
     'mmrazor::_base_/nas_backbones/spos_shufflenet_supernet.py',
-    'mmcls::_base_/default_runtime.py',
+    'mmpretrain::_base_/default_runtime.py',
 ]
 
 # model

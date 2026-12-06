@@ -82,7 +82,7 @@ Let us take `resnet50` as an example to show how to handle case 2.
 
 ```Python
 _base_ = [
-    'mmcls::resnet/resnet18_8xb32_in1k.py',
+    'mmpretrain::resnet/resnet18_8xb32_in1k.py',
     '../../deploy_cfgs/mmpretrain/classification_openvino_dynamic-224x224.py'
 ]
 
@@ -111,7 +111,7 @@ model = dict(
     _delete_=True,
     type='mmrazor.MMArchitectureQuant',
     data_preprocessor=dict(
-        type='mmcls.ClsDataPreprocessor',
+        type='mmpretrain.ClsDataPreprocessor',
         num_classes=1000,
         # RGB format normalization parameters
         mean=[123.675, 116.28, 103.53],
@@ -127,8 +127,8 @@ model = dict(
         tracer=dict(
             type='mmrazor.CustomTracer',
             skipped_methods=[
-                'mmcls.models.heads.ClsHead._get_loss',
-                'mmcls.models.heads.ClsHead._get_predictions'
+                'mmpretrain.models.heads.ClsHead._get_loss',
+                'mmpretrain.models.heads.ClsHead._get_predictions'
             ])))
 
 model_wrapper_cfg = dict(type='mmrazor.MMArchitectureQuantDDP', )
@@ -138,15 +138,15 @@ This is a config that quantize `resnet18` with OpenVINO backend. You just need t
 
 ```Python
 # before
-_base_ = ['mmcls::resnet/resnet18_8xb32_in1k.py']
+_base_ = ['mmpretrain::resnet/resnet18_8xb32_in1k.py']
 float_checkpoint = 'https://download.openmmlab.com/mmclassification/v0/resnet/resnet18_8xb32_in1k_20210831-fbbb1da6.pth'
 
 # after
-_base_ = ['mmcls::resnet/resnet50_8xb32_in1k.py']
+_base_ = ['mmpretrain::resnet/resnet50_8xb32_in1k.py']
 float_checkpoint = 'https://download.openmmlab.com/mmclassification/v0/resnet/resnet50_8xb32_in1k_20210831-ea4938fc.pth'
 ```
 
-- `_base_` will be called from mmcls by mmengine, so you can just use mmcls provided configs directly. Other repos are similar.
+- `_base_` will be called from mmpretrain by mmengine, so you can just use mmpretrain provided configs directly. Other repos are similar.
 - `float_checkpoint ` is a pre-trained float checkpoint by OpenMMLab. You can find it in the corresponding repo.
 
 After modifying required config, we can use it the same as case 1.

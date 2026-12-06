@@ -18,7 +18,7 @@ Here we take SPOS(Single Path One Shot) as an example. There are three steps to 
 python tools/train.py ${CONFIG_FILE} [optional arguments]
 ```
 
-The usage of optional arguments are the same as corresponding tasks like mmclassification, mmdetection and mmsegmentation.
+The usage of optional arguments are the same as corresponding tasks like MMPretrain, mmdetection and mmsegmentation.
 
 For example,
 

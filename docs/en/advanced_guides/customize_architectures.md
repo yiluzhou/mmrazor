@@ -6,7 +6,7 @@ Different from other tasks, architectures in MMRazor may consist of some special
 
 1. Define a new backbone
 
-Create a new file `mmrazor/models/architectures/backbones/searchable_shufflenet_v2.py`, class `SearchableShuffleNetV2` inherits from `BaseBackBone` of mmcls, which is the codebase that you will use to build the model.
+Create a new file `mmrazor/models/architectures/backbones/searchable_shufflenet_v2.py`, class `SearchableShuffleNetV2` inherits from `BaseBackBone` of mmpretrain, which is the codebase that you will use to build the model.
 
 ```Python
 # Copyright (c) OpenMMLab. All rights reserved.
@@ -14,7 +14,7 @@ import copy
 from typing import Dict, List, Optional, Sequence, Tuple, Union
 
 import torch.nn as nn
-from mmcls.models.backbones.base_backbone import BaseBackbone
+from mmpretrain.models.backbones.base_backbone import BaseBackbone
 from mmcv.cnn import ConvModule, constant_init, normal_init
 from mmcv.runner import ModuleList, Sequential
 from torch import Tensor
@@ -159,7 +159,7 @@ class SearchableShuffleNetV2(BaseBackbone):
 
 4. Implement other common methods
 
-You can refer to the implementation of `ShuffleNetV2` in mmcls for finishing other common methods.
+You can refer to the implementation of `ShuffleNetV2` in mmpretrain for finishing other common methods.
 
 5. Import the module
 

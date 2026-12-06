@@ -15,7 +15,7 @@ And in MMRazor, `algorithm` is a general item for these technologies. For exampl
 
 [SPOS](https://github.com/open-mmlab/mmrazor/blob/master/configs/nas/spos)[ ](https://arxiv.org/abs/1904.00420)is an `algorithm`,  [CWD](https://github.com/open-mmlab/mmrazor/blob/master/configs/distill/cwd) is also an `algorithm` of knowledge distillation.
 
-`algorithm`  is the entrance of `mmrazor/models` . Its role in MMRazor is the same as both `classifier` in [MMClassification](https://github.com/open-mmlab/mmclassification) and `detector` in [MMDetection](https://github.com/open-mmlab/mmdetection).
+`algorithm`  is the entrance of `mmrazor/models` . Its role in MMRazor is the same as both `classifier` in [MMPretrain](https://github.com/open-mmlab/mmpretrain) and `detector` in [MMDetection](https://github.com/open-mmlab/mmdetection).
 
 ### About base algorithm
 
@@ -112,7 +112,7 @@ How to customize architectures can refer to our tutorial: [Customize Architectur
 ```
 
 ```Python
-default_scope='mmcls'
+default_scope='mmpretrain'
 architecture = dict(
     type='ImageClassifier',
     backbone=dict(type='VGG', depth=11, num_classes=1000),

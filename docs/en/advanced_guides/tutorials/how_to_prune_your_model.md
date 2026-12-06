@@ -15,10 +15,10 @@ After this replacement, the algorithm will prune your model during your training
 
 All pruning algorithms are defined in mmrazor.models.algorithms.pruning. All algorithms have some shared pruning-related arguments, some specific arguments, and some shared mmengine.BaseModel arguments.
 
-Here we take pruning resnet34 using the l1-norm algorithm as an example. We use "mmcls::resnet/resnet34_8xb32_in1k.py" as a base config. Then we override the model config and use the original model config as the architecture of 'ItePruneAlgorithm'.
+Here we take pruning resnet34 using the l1-norm algorithm as an example. We use "mmpretrain::resnet/resnet34_8xb32_in1k.py" as a base config. Then we override the model config and use the original model config as the architecture of 'ItePruneAlgorithm'.
 
 ```python
-_base_ = ['mmcls::resnet/resnet34_8xb32_in1k.py']
+_base_ = ['mmpretrain::resnet/resnet34_8xb32_in1k.py']
 
 stage_ratio_1 = 0.7
 stage_ratio_2 = 0.7
