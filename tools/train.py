@@ -72,8 +72,9 @@ def main():
 
     # enable automatic-mixed-precision training
     if args.amp:
-        if getattr(cfg.optim_wrapper, 'type', None):
-            optim_wrapper = cfg.optim_wrapper.type
+        if not getattr(cfg.optim_wrapper, 'constructor', None):
+            # MMEngine builds an `OptimWrapper` when the type is omitted
+            optim_wrapper = cfg.optim_wrapper.get('type', 'OptimWrapper')
             if optim_wrapper == 'AmpOptimWrapper':
                 print_log(
                     'AMP training is already enabled in your config.',
@@ -85,11 +86,11 @@ def main():
                     f'type is `OptimWrapper` but got {optim_wrapper}.')
                 cfg.optim_wrapper.type = 'AmpOptimWrapper'
                 cfg.optim_wrapper.loss_scale = 'dynamic'
-
-        if getattr(cfg.optim_wrapper, 'constructor', None):
-            if cfg.optim_wrapper.architecture.type == 'OptimWrapper':
-                cfg.optim_wrapper.architecture.type = 'AmpOptimWrapper'
-                cfg.optim_wrapper.architecture.loss_scale = 'dynamic'
+        else:
+            architecture = cfg.optim_wrapper.architecture
+            if architecture.get('type', 'OptimWrapper') == 'OptimWrapper':
+                architecture.type = 'AmpOptimWrapper'
+                architecture.loss_scale = 'dynamic'
 
             # TODO: support amp training for mutator
             # if cfg.optim_wrapper.mutator.type == 'OptimWrapper':
