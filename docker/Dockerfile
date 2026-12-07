@@ -5,11 +5,12 @@ ARG CUDNN="9"
 FROM pytorch/pytorch:${PYTORCH}-cuda${CUDA}-cudnn${CUDNN}-devel
 
 # GitHub account and branches that hold the modernized OpenMMLab repositories:
-# RAZOR_BRANCH for MMRazor, BRANCH for MMEngine, MMCV, MMDetection, MMPretrain,
-# MMSegmentation and MMPose
+# RAZOR_BRANCH for MMRazor, BRANCH for MMEngine, MMCV, MMPretrain,
+# MMSegmentation and MMPose, MODERNIZE_BRANCH for MMDetection and xtcocotools
 ARG FORK="https://github.com/yiluzhou"
-ARG BRANCH="modernize-2026"
-ARG RAZOR_BRANCH="modernize-2026"
+ARG BRANCH="optimize-2026"
+ARG MODERNIZE_BRANCH="modernize-2026"
+ARG RAZOR_BRANCH="optimize-2026"
 
 # GPUs to compile the mmcv operators for; CUDA 13 supports compute
 # capability 7.5 (Turing) and newer. Pass one value, e.g.
@@ -30,7 +31,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends git libglib2.0-
 # Install MMRazor and its OpenMMLab dependencies from source
 RUN git clone -b ${RAZOR_BRANCH} ${FORK}/mmrazor.git /mmrazor
 WORKDIR /mmrazor
-RUN FORK=${FORK} BRANCH=${BRANCH} bash .github/workflows/scripts/install_deps.sh \
+RUN FORK=${FORK} BRANCH=${BRANCH} MODERNIZE_BRANCH=${MODERNIZE_BRANCH} bash .github/workflows/scripts/install_deps.sh \
     && pip install --no-cache-dir --no-build-isolation -e . \
     && pip install --no-cache-dir -r requirements/optional.txt \
     && pip cache purge

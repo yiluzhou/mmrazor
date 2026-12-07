@@ -3,15 +3,16 @@ name: modernize_test
 on:
   push:
     branches:
-      - modernize-2026
+      - optimize-2026
   workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-# The OpenMMLab dependencies are built from the modernize-2026 branches by
-# scripts/install_deps.sh (no released wheels support this stack).
+# The OpenMMLab dependencies are built from the optimize-2026 branches
+# (MMDetection, xtcocotools: modernize-2026) by scripts/install_deps.sh (no
+# released wheels support this stack).
 jobs:
   build_cpu:
     runs-on: ubuntu-24.04
