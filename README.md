@@ -178,11 +178,13 @@ Supported algorithms:
 
 ## Installation
 
-**Python 3.13+, PyTorch 2.10+ and CUDA 13:** use the `modernize-2026` branch
+**Python 3.13+, PyTorch 2.10+ and CUDA 13:** use the `optimize-2026` branch
 of this fork, which uses MMPretrain instead of MMClassification and builds
-MMEngine, MMCV, MMPretrain, MMDetection, MMSegmentation and MMPose from
-their `modernize-2026` branches. See
-[Python 3.13+ and PyTorch 2.10+](docs/en/get_started/installation.md#python-313-and-pytorch-210-modernize-2026-branch).
+MMEngine, MMCV, MMPretrain, MMSegmentation and MMPose from their
+`optimize-2026` branches (MMDetection from `modernize-2026`). It trains
+1.6 to 1.9 times faster than `modernize-2026` with the same results, and has
+opt-in mixed precision. See
+[Python 3.13+ and PyTorch 2.10+](docs/en/get_started/installation.md#python-313-and-pytorch-210-optimize-2026-branch).
 The rest of this section is for the original stack.
 
 MMRazor depends on [PyTorch](https://pytorch.org/), [MMCV](https://github.com/open-mmlab/mmcv) and [MMEngine](https://github.com/open-mmlab/mmengine).

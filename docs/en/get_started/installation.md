@@ -1,14 +1,17 @@
-# Python 3.13+ and PyTorch 2.10+ (modernize-2026 branch)
+# Python 3.13+ and PyTorch 2.10+ (optimize-2026 branch)
 
-The `modernize-2026` branch runs on Python 3.13 and 3.14, PyTorch 2.10 to
-2.15, CUDA 13 and NumPy 2, and uses
-[MMPretrain](https://github.com/yiluzhou/mmpretrain/tree/modernize-2026)
+The `optimize-2026` branch trains faster than `modernize-2026`, with the
+same results; see [Training speed](#training-speed). Like
+`modernize-2026` it runs on Python 3.13 and 3.14, PyTorch 2.10 to 2.15,
+CUDA 13 and NumPy 2, and uses
+[MMPretrain](https://github.com/yiluzhou/mmpretrain/tree/optimize-2026)
 for classification models instead of MMClassification 1.x (which does not
 install on this stack). The released MMEngine and MMCV packages do not
 support this stack, and MMCV publishes no wheels for it, so MMEngine, MMCV,
-MMPretrain, MMDetection, MMSegmentation and MMPose are built from their
-`modernize-2026` branches. The sections further down describe the older
-stack and do not apply to this branch.
+MMPretrain, MMSegmentation and MMPose are built from their `optimize-2026`
+branches, MMDetection and xtcocotools from their `modernize-2026` branches.
+The sections further down describe the older stack and do not apply to
+this branch.
 
 Checked against MMRazor 1.0.0 on Python 3.9, PyTorch 2.0 and
 MMClassification 1.0:
@@ -41,16 +44,16 @@ pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytor
 export TORCH_CUDA_ARCH_LIST="8.6"   # your GPU's compute capability
 export MAX_JOBS=8                    # parallel compile jobs; lower it if memory runs out
 pip install -U pip setuptools wheel ninja cython numpy opencv-python-headless
-pip install "mmengine @ git+https://github.com/yiluzhou/mmengine.git@modernize-2026"
-FORCE_CUDA=1 pip install --no-build-isolation -v "mmcv @ git+https://github.com/yiluzhou/mmcv.git@modernize-2026"
+pip install "mmengine @ git+https://github.com/yiluzhou/mmengine.git@optimize-2026"
+FORCE_CUDA=1 pip install --no-build-isolation -v "mmcv @ git+https://github.com/yiluzhou/mmcv.git@optimize-2026"
 pip install --no-build-isolation \
-    "mmpretrain @ git+https://github.com/yiluzhou/mmpretrain.git@modernize-2026" \
+    "mmpretrain @ git+https://github.com/yiluzhou/mmpretrain.git@optimize-2026" \
     "mmdet @ git+https://github.com/yiluzhou/mmdetection.git@modernize-2026" \
-    "mmsegmentation @ git+https://github.com/yiluzhou/mmsegmentation.git@modernize-2026" \
+    "mmsegmentation @ git+https://github.com/yiluzhou/mmsegmentation.git@optimize-2026" \
     "xtcocotools @ git+https://github.com/yiluzhou/xtcocoapi.git@modernize-2026" \
-    "mmpose @ git+https://github.com/yiluzhou/mmpose.git@modernize-2026"
+    "mmpose @ git+https://github.com/yiluzhou/mmpose.git@optimize-2026"
 
-git clone -b modernize-2026 https://github.com/yiluzhou/mmrazor.git
+git clone -b optimize-2026 https://github.com/yiluzhou/mmrazor.git
 cd mmrazor
 pip install --no-build-isolation -e .
 pip install -r requirements/optional.txt   # NAS predictors (pydacefit, pySOT), timm
@@ -61,11 +64,11 @@ for the algorithms on those tasks; leave out those you do not use. The
 same steps work in a [uv](https://docs.astral.sh/uv/) virtual environment
 with `uv pip` instead of `pip`.
 
-**Docker.** The [Dockerfile](https://github.com/yiluzhou/mmrazor/blob/modernize-2026/docker/Dockerfile)
+**Docker.** The [Dockerfile](https://github.com/yiluzhou/mmrazor/blob/optimize-2026/docker/Dockerfile)
 builds all of the above on the official PyTorch 2.15 / CUDA 13.4 image:
 
 ```shell
-git clone -b modernize-2026 https://github.com/yiluzhou/mmrazor.git
+git clone -b optimize-2026 https://github.com/yiluzhou/mmrazor.git
 cd mmrazor
 docker build -t mmrazor --build-arg TORCH_CUDA_ARCH_LIST=8.6 docker/
 docker run --gpus all --shm-size=8g -it -v /path/to/datasets:/mmrazor/data mmrazor
@@ -73,6 +76,49 @@ docker run --gpus all --shm-size=8g -it -v /path/to/datasets:/mmrazor/data mmraz
 
 To deploy distilled and pruned classifiers with ONNX Runtime or TensorRT,
 see [Deploy](../user_guides/deploy.md).
+
+### Training speed
+
+What is faster on the `optimize-2026` branch, by default and with the same
+results (a deterministic epoch of each job below gives bit-identical
+weights, optimizer state and losses on both branches):
+
+- **Data loading:** the image decoding and transforms of the MMCV and
+  MMPretrain `optimize-2026` branches.
+- **Pruning:** dynamic convolution, linear and batch-norm layers select their
+  active channels with indices computed once per mask instead of boolean
+  masks, which made the CPU wait for the GPU at every indexed tensor, and
+  layers that keep all their channels use their weights as they are.
+- **Memory:** `tools/train.py` enables PyTorch's expandable CUDA memory
+  segments, unless `PYTORCH_CUDA_ALLOC_CONF` is set (set it to
+  `expandable_segments:False` for the previous behaviour).
+
+Time per iteration and peak memory, Imagenette images (ImageNet pipeline,
+224 x 224), batch 64, one RTX 3090, `tools/train.py` defaults:
+
+| Training                                 | `modernize-2026` | `optimize-2026`  | `--amp`          | `--amp --channels-last` |
+| ---------------------------------------- | ---------------- | ---------------- | ---------------- | ----------------------- |
+| KD, ResNet-34 teacher, ResNet-18 student | 0.131 s, 1.58 GB | 0.080 s, 1.56 GB | 0.053 s, 0.98 GB | 0.045 s, 0.97 GB        |
+| L1-norm pruning of ResNet-34             | 0.201 s, 2.15 GB | 0.115 s, 2.06 GB | 0.089 s, 1.23 GB | 0.080 s, 1.23 GB        |
+| SPOS ShuffleNetV2 supernet               | 0.140 s, 3.38 GB | 0.075 s, 3.32 GB | 0.072 s, 1.74 GB | 0.068 s, 1.74 GB        |
+
+Mixed precision is opt-in, because it changes the numerics:
+
+- `--amp` trains with float16 autocast and dynamic loss scaling. It now also
+  works for configs that do not name an optimizer wrapper type, which
+  includes all KD, pruning and NAS configs on MMPretrain (before, `--amp`
+  silently trained them in full precision).
+- `--amp-dtype bfloat16` uses bfloat16 instead (Ampere or newer GPUs; as
+  fast as float16 here, no loss scaling needed).
+- `--channels-last` makes the data preprocessor return channels-last
+  (NHWC) batches, which helps convolutions together with `--amp`; alone it
+  changes little.
+
+Short trainings on Imagenette (two seeds) with `--amp --channels-last`
+reach the accuracy of full-precision training on `modernize-2026` within
+the seed-to-seed spread: KD ResNet-18 80.1 % top-1 (80.0 %), L1-norm
+pruned and fine-tuned ResNet-34 79.3 % (75.4 %, which varies by 5 points
+between seeds), SPOS supernet 13.1 % (14.4 %, 10 epochs).
 
 ### Changes from MMRazor 1.0
 
