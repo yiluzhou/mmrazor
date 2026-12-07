@@ -1,11 +1,12 @@
-# Deploy compressed models with MMDeploy (modernize-2026 branch)
+# Deploy compressed models with MMDeploy (optimize-2026 branch)
 
 This page shows how to convert classifiers compressed with MMRazor -
 distilled students and pruned models - to ONNX Runtime and TensorRT with
-[MMDeploy](https://github.com/yiluzhou/mmdeploy/tree/modernize-2026), and how
+[MMDeploy](https://github.com/yiluzhou/mmdeploy/tree/optimize-2026), and how
 to compare their speed and predictions with PyTorch. Use the
-`modernize-2026` branch of MMDeploy, which runs on the same stack (Python
-3.13+, PyTorch 2.10+, CUDA 13) with ONNX Runtime 1.32 and TensorRT 11.5.
+`optimize-2026` branch of MMDeploy, which runs on the same stack (Python
+3.13+, PyTorch 2.10+, CUDA 13) with ONNX Runtime 1.32 and TensorRT 11.5,
+and adds opt-in CUDA graphs (see below).
 
 MMRazor has two scripts for it in `tools/deployment/`:
 
@@ -33,10 +34,11 @@ and deployed with MMPretrain's own `tools/deployment` scripts.
 
 Install MMDeploy into the environment where MMRazor and MMPretrain are
 installed, as described in MMPretrain's
-[Deploy](https://github.com/yiluzhou/mmpretrain/blob/modernize-2026/docs/en/user_guides/deploy.md#install-mmdeploy)
-guide (ONNX Runtime, TensorRT, MMDeploy's custom operators and, if you want
-it, the SDK built with `-DMMDEPLOY_CODEBASES=mmcls`), then set
-`MMDEPLOY_DIR` to the MMDeploy folder.
+[Deploy](https://github.com/yiluzhou/mmpretrain/blob/optimize-2026/docs/en/user_guides/deploy.md#install-mmdeploy)
+guide (ONNX Runtime, TensorRT, MMDeploy's `optimize-2026` branch with its
+custom operators and, if you want it, the SDK built with
+`-DMMDEPLOY_CODEBASES=mmcls`), then set `MMDEPLOY_DIR` to the MMDeploy
+folder.
 
 ## Convert a model
 
@@ -80,6 +82,11 @@ python $MMDEPLOY_DIR/tools/test.py work_dirs/deploy/gf_r50/trt-fp16/deploy_cfg.p
     --model work_dirs/deploy/gf_r50/trt-fp16/end2end.engine --device cuda
 ```
 
+To run with CUDA graphs, add `backend_config = dict(cuda_graph=True)` to the
+deploy config (in `deploy_cfg.py`, or a config that has it as `_base_`);
+they apply to the Python API (`tools/test.py`, `inference_model`), not to
+the SDK.
+
 ## Compare speed and predictions with PyTorch
 
 ```shell
@@ -107,3 +114,18 @@ parameters: on the CPU, ONNX Runtime runs it in 10.2 ms instead of about
 16.7 ms for the unpruned ResNet-50 (MMPretrain's measurement on the same
 machine); on the GPU at batch 1, TensorRT FP16 runs both in about 0.85 ms,
 since the GPU is not busy enough at batch 1 to profit from fewer channels.
+
+Network on the GPU with CUDA graphs (`benchmark.py --cuda-graph`, MMDeploy
+`optimize-2026`), ms per image at batch 1:
+
+| Model                  | TensorRT FP16 | + CUDA graph | TensorRT FP32 | + CUDA graph | ORT CUDA FP32 | + CUDA graph |
+| ---------------------- | ------------- | ------------ | ------------- | ------------ | ------------- | ------------ |
+| KD ResNet-18 (student) | 0.47          | 0.34         | 0.91          | 0.83         | 1.36          | 0.71         |
+| Group Fisher ResNet-50 | 0.87          | 0.54         | 1.47          | 1.24         | 2.94          | 1.17         |
+
+CUDA graphs make TensorRT FP16 1.4 to 1.6 times and ONNX Runtime 1.9 to 2.5
+times faster for these small models at batch 1, with the same predictions
+(all 50 images get the same top-1 class as PyTorch). End to end, with image
+loading and preprocessing, the gain is smaller (TensorRT FP16: 1.56 instead
+of 1.79 ms per image for ResNet-18, 2.54 instead of 3.02 ms for the pruned
+ResNet-50).
