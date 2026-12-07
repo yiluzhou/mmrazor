@@ -11,6 +11,30 @@ from torch.nn.modules.batchnorm import _BatchNorm
 from mmrazor.models.mutables.base_mutable import BaseMutable
 
 
+def mask_to_index(mask: Optional[Tensor]) -> Optional[Tensor]:
+    """Indices of the channels that a 1-d boolean channel mask keeps.
+
+    Returns ``None`` when ``mask`` is ``None`` or keeps every channel, so the
+    caller can use the whole tensor without a copy. Indexing with the
+    returned indices gives the same values as indexing with the mask, but the
+    conversion waits for the device once, where every boolean-mask index
+    (and its backward pass) would.
+
+    Args:
+        mask (Tensor, optional): Boolean mask of the channels to keep.
+
+    Returns:
+        Tensor, optional: The indices of the kept channels, or ``None`` when
+        all channels are kept.
+    """
+    if mask is None:
+        return None
+    index = mask.nonzero().flatten()
+    if index.numel() == mask.numel():
+        return None
+    return index
+
+
 class DynamicMixin(ABC):
     """Base class for dynamic OP. A dynamic OP usually consists of a normal
     static OP and mutables, where mutables are used to control the searchable
@@ -227,23 +251,38 @@ class DynamicBatchNormMixin(DynamicChannelMixin):
                 Optional[Tensor]]: Sliced running_mean, running_var, weight and
                 bias.
         """
-        out_mask = self._get_num_features_mask()
+        out_index = mask_to_index(self._get_num_features_mask())
+
+        def select(tensor: Tensor) -> Tensor:
+            return tensor if out_index is None else tensor[out_index]
 
         if self.affine:
-            weight = self.weight[out_mask]
-            bias = self.bias[out_mask]
+            weight = select(self.weight)
+            bias = select(self.bias)
         else:
             weight, bias = self.weight, self.bias
 
         if self.track_running_stats:
-            running_mean = self.running_mean[out_mask] \
-                if not self.training or self.track_running_stats else None
-            running_var = self.running_var[out_mask] \
-                if not self.training or self.track_running_stats else None
+            running_mean = select(self.running_mean)
+            running_var = select(self.running_var)
         else:
             running_mean, running_var = self.running_mean, self.running_var
 
         return running_mean, running_var, weight, bias
+
+    def _update_running_stats(self: _BatchNorm, running_mean: Tensor,
+                              running_var: Tensor) -> None:
+        """Copy the running statistics that the forward pass updated in the
+        tensors of :meth:`get_dynamic_params` back to the buffers.
+
+        When all channels are active, :meth:`get_dynamic_params` returns the
+        buffers themselves, which are then already up to date.
+        """
+        if running_mean is self.running_mean:
+            return
+        out_index = mask_to_index(self._get_num_features_mask())
+        self.running_mean[out_index] = running_mean
+        self.running_var[out_index] = running_var
 
     def to_static_op(self: _BatchNorm) -> nn.Module:
         """Convert dynamic BatchNormxd to :obj:`torch.nn.BatchNormxd`.
@@ -369,22 +408,23 @@ class DynamicLinearMixin(DynamicChannelMixin):
                 'out_features' not in self.mutable_attrs:
             return self.weight, self.bias
 
+        in_index = out_index = None
         if 'in_features' in self.mutable_attrs:
-            in_mask = self.mutable_attrs['in_features'].current_mask.to(
-                self.weight.device)
-        else:
-            in_mask = torch.ones(self.weight.size(1)).bool().to(
-                self.weight.device)
+            in_index = mask_to_index(
+                self.mutable_attrs['in_features'].current_mask.to(
+                    self.weight.device))
         if 'out_features' in self.mutable_attrs:
+            out_index = mask_to_index(
+                self.mutable_attrs['out_features'].current_mask.to(
+                    self.weight.device))
 
-            out_mask = self.mutable_attrs['out_features'].current_mask.to(
-                self.weight.device)
-        else:
-            out_mask = torch.ones(self.weight.size(0)).bool().to(
-                self.weight.device)
-
-        weight = self.weight[out_mask][:, in_mask]
-        bias = self.bias[out_mask] if self.bias is not None else None
+        weight, bias = self.weight, self.bias
+        if out_index is not None:
+            weight = weight[out_index]
+            if bias is not None:
+                bias = bias[out_index]
+        if in_index is not None:
+            weight = weight[:, in_index]
 
         return weight, bias
 

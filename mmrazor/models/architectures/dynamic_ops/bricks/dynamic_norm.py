@@ -85,9 +85,7 @@ class _DynamicBatchNorm(_BatchNorm, DynamicBatchNormMixin):
 
         # copy changed running statistics
         if self.training and self.track_running_stats:
-            out_mask = self._get_num_features_mask()
-            self.running_mean.masked_scatter_(out_mask, running_mean)
-            self.running_var.masked_scatter_(out_mask, running_var)
+            self._update_running_stats(running_mean, running_var)
 
         return out
 
@@ -375,9 +373,7 @@ class DynamicSyncBatchNorm(nn.SyncBatchNorm, DynamicBatchNormMixin):
 
         # copy changed running statistics
         if self.training and self.track_running_stats:
-            out_mask = self._get_num_features_mask()
-            self.running_mean.masked_scatter_(out_mask, running_mean)
-            self.running_var.masked_scatter_(out_mask, running_var)
+            self._update_running_stats(running_mean, running_var)
 
         return out
 
@@ -443,9 +439,7 @@ class DMCPBatchNorm2d(DynamicBatchNorm2d):
 
         # copy changed running statistics
         if self.training and self.track_running_stats:
-            out_mask = self._get_num_features_mask()
-            self.running_mean.masked_scatter_(out_mask, running_mean)
-            self.running_var.masked_scatter_(out_mask, running_var)
+            self._update_running_stats(running_mean, running_var)
 
         return out
 

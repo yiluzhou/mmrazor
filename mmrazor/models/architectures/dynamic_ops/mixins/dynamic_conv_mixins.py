@@ -10,7 +10,7 @@ from torch import Tensor, nn
 from torch.nn.modules.conv import _ConvNd
 
 from mmrazor.models.mutables.base_mutable import BaseMutable
-from .dynamic_mixins import DynamicChannelMixin
+from .dynamic_mixins import DynamicChannelMixin, mask_to_index
 
 PartialType = Callable[[Any, Optional[nn.Parameter]], Any]
 
@@ -169,11 +169,22 @@ class DynamicConvMixin(DynamicChannelMixin):
         else:
             out_mask = torch.ones(weight.size(0)).bool().to(weight.device)
 
-        if self.groups == 1:
-            weight = weight[out_mask][:, in_mask]
-        elif self.groups == self.in_channels == self.out_channels:
-            # depth-wise conv
-            weight = weight[out_mask]
+        if self.groups == 1 or \
+                self.groups == self.in_channels == self.out_channels:
+            # depth-wise conv: the input channels follow the output channels
+            out_index = mask_to_index(out_mask) \
+                if 'out_channels' in self.mutable_attrs else None
+            if out_index is not None:
+                weight = weight[out_index]
+            if self.groups == 1:
+                in_index = mask_to_index(in_mask) \
+                    if 'in_channels' in self.mutable_attrs else None
+                if in_index is not None:
+                    weight = weight[:, in_index]
+            bias = self.bias
+            if bias is not None and out_index is not None:
+                bias = bias[out_index]
+            return weight, bias
         else:
             # group-wise conv
             in_mask_ = in_mask.reshape([self.groups, -1])  # G in/G
