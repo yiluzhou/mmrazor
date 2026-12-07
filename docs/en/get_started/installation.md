@@ -71,6 +71,9 @@ docker build -t mmrazor --build-arg TORCH_CUDA_ARCH_LIST=8.6 docker/
 docker run --gpus all --shm-size=8g -it -v /path/to/datasets:/mmrazor/data mmrazor
 ```
 
+To deploy distilled and pruned classifiers with ONNX Runtime or TensorRT,
+see [Deploy](../user_guides/deploy.md).
+
 ### Changes from MMRazor 1.0
 
 - **MMPretrain instead of MMClassification.** Configs use `mmpretrain::`

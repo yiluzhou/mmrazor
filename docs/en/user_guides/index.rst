@@ -18,6 +18,14 @@ Quantization
 
    quantization_user_guide.md
 
+Deployment
+**********
+
+.. toctree::
+   :maxdepth: 1
+
+   deploy.md
+
 Useful Tools
 ************
 
